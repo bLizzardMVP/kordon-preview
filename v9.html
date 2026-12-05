@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 9 — Графика</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Commissioner',system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 16px}
+.top h1{margin:0;font:650 30px/1.05 var(--font);letter-spacing:-.025em}
+.top .bal{font:600 17px/1 var(--font);color:var(--tx2)}
+.c{position:relative;display:block;overflow:hidden;border-radius:24px;background:var(--s1);text-align:left;transition:transform 200ms var(--ease-out)}
+.c:active{transform:scale(.975)}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.62)}
+.c svg.topo{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.c .t{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}
+.c b{display:block;font:650 22px/1.1 var(--font)}
+.c span.s{display:block;margin-top:4px;color:rgba(255,255,255,.72);font-size:14px}
+.c .p{position:absolute;top:14px;right:14px;z-index:2;height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.6);display:flex;align-items:center;font:600 14px/1 var(--font);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.c.lead{margin:0 16px;height:330px;width:calc(100% - 32px)}
+.c.lead b{font-size:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 16px 0}
+.grid .c{height:236px;width:100%}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <div class="top"><h1>Куда идём</h1><span class="bal num">1 250 ₽</span></div>
+  <div id="feed"></div>
+  <p class="note">Пример 9 из 10. Чёрно-белые кадры и линии рельефа — своя графика; цвет проявляется при открытии. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt}=PB;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const topo=(w,h,k)=>{seed=k*977+13;let d='';const cx=w*(.35+rnd()*.3),cy=h*(.3+rnd()*.25);for(let r=1;r<=9;r++){let pts=[];for(let a=0;a<=36;a++){const t=a/36*Math.PI*2;const rr=r*(w/13)*(1+.18*Math.sin(t*3+k)+.1*Math.cos(t*5+r*.7));pts.push([cx+Math.cos(t)*rr,cy+Math.sin(t)*rr*.72])}d+='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')+'Z '}
+  const ex=[w*(.62+rnd()*.2),h*(.62+rnd()*.12)];
+  return `<svg class="topo" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/><circle cx="${ex[0]}" cy="${ex[1]}" r="12" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="${ex[0]}" cy="${ex[1]}" r="3.5" fill="#fff"/><path d="M${cx} ${cy} Q ${(cx+ex[0])/2+30} ${(cy+ex[1])/2-40} ${ex[0]-12} ${ex[1]}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round"/></svg>`};
+const card=(m,i,cls)=>`<button class="c ${cls}" data-map="${m.id}"><img src="${i?m.img:m.img}" alt="">${topo(cls==='lead'?360:170,cls==='lead'?330:236,i+1)}<span class="p num">${fmt(m.price)} ₽</span><span class="t"><b>${m.real?'Арсенал: Буря':m.name}</b><span class="s">${m.real?'Событие · вынос от 6 млн коэнов':m.sub}</span></span></button>`;
+document.getElementById('feed').innerHTML=card(MAPS[0],0,'lead')+`<div class="grid">${MAPS.slice(1).map((m,i)=>card(m,i+1,'')).join('')}</div>`;
+PB.init({mode:'colorize',hideSrc:true});
+}</script>
+</body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 3 — Кошелёк</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Onest',system-ui,sans-serif}
+.bal{text-align:center;padding:26px 20px 8px}
+.bal .v{display:block;font:700 54px/1 var(--font);letter-spacing:-.035em}
+.bal small{display:block;margin-top:8px;color:var(--tx2);font-size:15px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:22px 16px 6px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--tx2)}
+.acts i{width:56px;height:56px;border-radius:50%;background:var(--s2);display:grid;place-items:center;color:var(--tx);transition:transform 160ms var(--ease-out)}
+.acts button:active i{transform:scale(.92)}
+.acts svg{width:24px;height:24px}
+.ev{position:relative;display:block;width:calc(100% - 32px);height:132px;margin:20px 16px 0;border-radius:20px;overflow:hidden;text-align:left}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.1))}
+.ev .t{position:absolute;left:18px;top:18px;bottom:18px;z-index:1;display:flex;flex-direction:column;justify-content:space-between}
+.ev b{font:700 21px/1.15 var(--font)}
+.ev span{color:rgba(255,255,255,.75);font-size:14px}
+.ev .p{font:700 17px/1 var(--font);color:#fff}
+.list{margin:22px 16px 0;background:var(--s1);border-radius:22px;padding:6px 0}
+.list h2{margin:12px 18px 6px;font:650 15px/1 var(--font);color:var(--tx2)}
+.it{display:flex;align-items:center;gap:14px;width:100%;padding:11px 18px;text-align:left;transition:background 160ms var(--ease-out)}
+.it:active{background:var(--s2)}
+.it .av{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;background:var(--s2)}
+.it .av img{width:100%;height:100%;object-fit:cover}
+.it .t{flex:1}
+.it b{display:block;font:600 17px/1.2 var(--font)}
+.it span{display:block;color:var(--tx2);font-size:14px;margin-top:2px}
+.it .pr{text-align:right;font:600 16px/1.2 var(--font)}
+.it .pr small{display:block;color:var(--tx3);font-weight:400;font-size:13px}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <div class="bal"><span class="v num" data-tick="1250" data-suf=" ₽">1 250 ₽</span><small>Баланс</small></div>
+  <div class="acts" id="acts"></div>
+  <button class="ev" data-map="armory" data-mode="expand" data-src><img src="img/armory.webp" alt=""><span class="t"><span><b>Арсенал: Буря</b><br><span>Вынос от 6 млн коэнов</span></span><span class="p num">2 699 ₽ за рейд</span></span></button>
+  <div class="list"><h2>Карты</h2><div id="maps"></div></div>
+  <p class="note">Пример 3 из 10. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt,svg}=PB;
+document.getElementById('acts').innerHTML=[['plus','Пополнить'],['arrow','Заказать'],['clock','Повторить'],['list','История']].map(([i,t])=>`<button><i>${svg(i,1.9)}</i>${t}</button>`).join('');
+document.getElementById('maps').innerHTML=MAPS.slice(1).map(m=>`<button class="it" data-map="${m.id}"><span class="av" data-src><img src="${m.th}" alt=""></span><span class="t"><b>${m.name}</b><span>${m.sub}</span></span><span class="pr num">${fmt(m.price)} ₽<small>за рейд</small></span></button>`).join('');
+PB.init({mode:'zoom',rad:24,hideSrc:true});
+}</script>
+</body></html>

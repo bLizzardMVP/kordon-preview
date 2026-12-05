@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 8 — Названия</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Roboto Flex',system-ui,sans-serif}
+.bg{position:absolute;inset:52px 0 0 0;z-index:0;pointer-events:none}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);filter:brightness(.38);transition:opacity 700ms var(--ease-out),transform 1600ms var(--ease-out)}
+.bg img.on{opacity:1;transform:none}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.1) 40%,rgba(0,0,0,.85))}
+.home{z-index:1;scroll-snap-type:y mandatory;scroll-padding-bottom:92px;padding-bottom:0}
+.lead{height:200px}
+.top8{position:absolute;top:66px;left:22px;z-index:3;pointer-events:none}
+.top8 span{color:rgba(255,255,255,.7);font-size:15px}
+.top8 .bal{display:block;font:600 22px/1.2 var(--font);color:#fff;margin-top:2px}
+.home{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 64px,#000 140px);mask-image:linear-gradient(to bottom,transparent 0,transparent 64px,#000 140px)}
+.nm{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;padding:16px 22px;scroll-snap-align:center;text-align:left;color:rgba(255,255,255,.3);transition:color 400ms var(--ease-out)}
+.nm b{font:700 54px/.95 var(--font);font-variation-settings:'opsz' 144;letter-spacing:-.035em;transition:transform 400ms var(--ease-out);transform-origin:left center}
+.nm .p{font:500 17px/1.2 var(--font);text-align:right;opacity:0;transition:opacity 400ms var(--ease-out)}
+.nm .p small{display:block;font-size:13px;color:rgba(255,255,255,.7)}
+.nm.on{color:#fff}.nm.on .p{opacity:1}
+.nm:not(.on) b{transform:scale(.86)}
+.tail{height:52vh}
+.home .note{margin-top:0}
+</style></head><body>
+<div class="app" id="app"><div class="bg" id="bg"></div><div class="top8"><span>Баланс</span><span class="bal num">1 250 ₽</span></div><main class="home" id="home">
+  <div class="lead"></div>
+  <div id="maps"></div>
+  <p class="note">Пример 8 из 10. Листай названия, нажми на выбранное. Цены, кроме «Арсенал: Буря», — примеры.</p>
+  <div class="tail"></div>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt}=PB;
+document.getElementById('bg').innerHTML=MAPS.map((m,i)=>`<img src="${m.img}" alt="" class="${i?'':'on'}">`).join('');
+document.getElementById('maps').innerHTML=MAPS.map((m,i)=>`<button class="nm${i?'':' on'}" data-map="${m.id}"><b>${m.real?'Буря':m.name}</b><span class="p num">${fmt(m.price)} ₽<small>${m.real?'Арсенал · событие':'за рейд'}</small></span></button>`).join('');
+const home=document.getElementById('home'),items=[...document.querySelectorAll('.nm')],bgs=[...document.querySelectorAll('#bg img')];let at=0;
+const fit=()=>{document.querySelector('.lead').style.height=Math.max(90,(home.clientHeight-92)/2-items[0].offsetHeight/2)+'px'};fit();addEventListener('resize',fit);
+const upd=()=>{const mid=home.getBoundingClientRect().top+(home.clientHeight-92)/2;let best=0,bd=1e9;items.forEach((it,i)=>{const r=it.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});if(best===at)return;at=best;items.forEach((it,i)=>it.classList.toggle('on',i===best));bgs.forEach((b,i)=>b.classList.toggle('on',i===best))};
+home.addEventListener('scroll',upd,{passive:true});at=-1;upd();
+PB.init({mode:'sheet'});
+}</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "prototypes/catalog-variants.html"
+        ],
+        "createdAt": "2026-12-05T09:02:20.388Z",
+        "reason": "Claude: #st4 is a crossfade stack of four transport images; one is always at opacity 1, the rest wait at 0 for the slider (verified visible in Playwright screenshots)"
+      }
+    ]
+  }
+}

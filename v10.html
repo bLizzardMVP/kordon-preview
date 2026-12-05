@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 10 — Афиша</title>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Ubuntu Sans',system-ui,sans-serif}
+.hero{position:relative;height:470px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1200ms var(--ease-out)}
+.hero img.on{opacity:1;animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:30% 0 0 0;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 92%)}
+.hero .t{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.hero h1{margin:0;font:700 40px/1 var(--font);letter-spacing:-.03em}
+.hero p{margin:8px 0 0;color:rgba(255,255,255,.75);font-size:15px}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btns button{height:50px;border-radius:14px;font:600 16px/1 var(--font);transition:transform 160ms var(--ease-out)}
+.btns button:active{transform:scale(.96)}
+.btns .a{flex:1;background:#fff;color:#000}
+.btns .b{padding:0 20px;background:rgba(255,255,255,.14)}
+.dots{display:flex;gap:6px;margin-top:16px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:width 400ms var(--ease-out),background 400ms}
+.dots i.on{width:22px;background:#fff}
+.shelf{margin-top:22px}
+.shelf h2{margin:0 20px 12px;font:650 20px/1.1 var(--font)}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.tile{flex:none;width:228px;scroll-snap-align:start;text-align:left}
+.tile .im{display:block;height:128px;border-radius:16px;overflow:hidden;transition:transform 200ms var(--ease-out)}
+.tile:active .im{transform:scale(.96)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile b{display:block;margin-top:9px;font:600 16px/1.2 var(--font)}
+.tile span.s{display:block;color:var(--tx2);font-size:14px;margin-top:2px}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <section class="hero" id="hero" data-src><div id="hi"></div>
+    <div class="t"><h1 id="ht">Арсенал: Буря</h1><p id="hp">Событие · вынос от 6 млн коэнов и весь лут с карты</p>
+    <div class="btns"><button class="a num" id="hb" data-map="armory">Заказать · 2 699 ₽</button><button class="b" id="hm" data-map="armory">Подробнее</button></div>
+    <div class="dots" id="dots"></div></div></section>
+  <section class="shelf"><h2>Все карты</h2><div class="row" id="maps"></div></section>
+  <p class="note">Пример 10 из 10. Афиша сама меняет карту раз в 6 секунд. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt}=PB;const H=MAPS.slice(0,3);
+document.getElementById('hi').innerHTML=H.map((m,i)=>`<img src="${m.img}" alt="" class="${i?'':'on'}">`).join('');
+document.getElementById('dots').innerHTML=H.map((m,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+document.getElementById('maps').innerHTML=MAPS.map(m=>`<button class="tile" data-map="${m.id}"><span class="im" data-src><img src="${m.th.replace('-s','')}" alt=""></span><b>${m.real?'Арсенал: Буря':m.name}</b><span class="s num">${m.real?'':'от '}${fmt(m.price)} ₽ за рейд</span></button>`).join('');
+let k=0;const show=i=>{k=i;const m=H[i];document.querySelectorAll('#hi img').forEach((im,j)=>im.classList.toggle('on',j===i));document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+  document.getElementById('ht').textContent=m.real?'Арсенал: Буря':m.name;document.getElementById('hp').textContent=m.real?'Событие · вынос от 6 млн коэнов и весь лут с карты':m.sub;
+  document.getElementById('hb').textContent=`Заказать · ${m.real?'':'от '}${fmt(m.price)} ₽`;document.getElementById('hb').dataset.map=m.id;document.getElementById('hm').dataset.map=m.id};
+if(!PB.reduce)setInterval(()=>{if(!document.getElementById('dt').classList.contains('on'))show((k+1)%H.length)},6000);
+PB.init({mode:'expand'});
+}</script>
+</body></html>

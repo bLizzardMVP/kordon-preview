@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 6 — Пропуска</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Golos Text',system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 20px 18px}
+.top h1{margin:0;font:700 26px/1.05 var(--font);letter-spacing:-.025em;white-space:nowrap}
+.top .b{color:var(--tx2);font-size:15px;text-align:right}
+.top .b b{display:block;color:var(--tx);font:650 20px/1.1 var(--font)}
+.stack{position:relative;margin:0 14px;height:calc(232px + 4 * 74px)}
+.pass{position:absolute;isolation:isolate;left:0;right:0;height:232px;border-radius:24px;overflow:hidden;text-align:left;background:var(--s2);box-shadow:0 -6px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);transition:transform 420ms var(--ease-drawer),opacity 300ms var(--ease-out)}
+.pass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pass::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.78) 0,rgba(0,0,0,.25) 34%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6))}
+.pass .hd{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.pass .hd b{font:650 20px/1 var(--font)}
+.pass .hd span{font:650 17px/1 var(--font)}
+.pass .ft{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;color:rgba(255,255,255,.82);font-size:14px}
+.pass .ft small{display:block;color:rgba(255,255,255,.6);font-size:12px;margin-bottom:3px}
+.pass .ft b{color:#fff;font-weight:600;font-size:15px}
+.stack.pick .pass{transform:translateY(120%);opacity:0}
+.stack.pick .pass.sel{transform:none;opacity:1}
+.stack .pass:active{transform:translateY(-4px)}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <div class="top"><h1>Пропуска на карты</h1><span class="b">Баланс<b class="num" data-tick="1250" data-suf=" ₽">1 250 ₽</b></span></div>
+  <div class="stack" id="stack"></div>
+  <p class="note">Пример 6 из 10. Нажми на пропуск. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt,short}=PB;
+const order=[...MAPS.slice(1)].reverse().concat(MAPS[0]);
+const st=document.getElementById('stack');
+st.innerHTML=order.map((m,i)=>`<button class="pass" data-pass="${m.id}" style="top:${i*74}px"><img src="${m.th.replace('-s','')}" alt=""><span class="hd"><b>${m.real?'Арсенал: Буря':m.name}</b><span class="num">${fmt(m.price)} ₽</span></span><span class="ft"><span><small>Цель на рейд</small><b>от ${short(m.goal)} коэнов</b></span><span><small>Отряд</small><b>3 игрока</b></span></span></button>`).join('');
+PB.init({mode:'expand'});
+st.addEventListener('click',e=>{const p=e.target.closest('.pass');if(!p)return;p.classList.add('sel');st.classList.add('pick');setTimeout(()=>PB.open(p.dataset.pass,p,'expand'),PB.reduce?0:200)});
+document.getElementById('dtb').addEventListener('click',()=>setTimeout(()=>{st.classList.remove('pick');st.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))},250));
+}</script>
+</body></html>

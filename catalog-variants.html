@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог: 4 варианта</title>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500..800&family=Wix+Madefor+Text:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s1:#0F0F11;--s2:#18181B;--s3:#232327;--line:rgba(255,255,255,.09);--tx:#F5F5F7;--tx2:#A1A1A6;--tx3:#8E8E93;--amb:#FFD98F;
+ --font:'Wix Madefor Text',system-ui,sans-serif;--disp:'Wix Madefor Display',system-ui,sans-serif;
+ --eo:cubic-bezier(.23,1,.32,1);--ed:cubic-bezier(.32,.72,0,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--tx);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:480px;margin:0 auto;padding-bottom:70px}
+.top{padding:28px 20px 6px}
+.top h1{margin:0;font:750 28px/1.1 var(--disp);letter-spacing:-.02em}
+.top p{margin:8px 0 0;color:var(--tx2);font-size:15px}
+.top ol{margin:12px 0 0;padding-left:20px;color:var(--tx2);font-size:14px}
+.top ol b{color:var(--tx);font-weight:600}
+.v{margin:40px 0 0}
+.vh{display:flex;gap:12px;align-items:flex-start;padding:0 20px}
+.no{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:800 15px/1 var(--disp)}
+.vh h2{margin:2px 0 0;font:750 20px/1.2 var(--disp);letter-spacing:-.01em}
+.vh p{margin:4px 0 0;color:var(--tx2);font-size:14px;line-height:1.4}
+.ph{margin:14px 10px 0;padding:0 0 22px;border-radius:28px;background:#000;box-shadow:inset 0 0 0 1px var(--line);overflow:clip}
+.pt{padding:20px 18px 4px}
+.pt h2{margin:0;font:750 30px/1.05 var(--disp);letter-spacing:-.025em}
+.sh{padding:0 18px 12px}
+.sh h3{margin:0;font:750 22px/1.15 var(--disp);letter-spacing:-.02em}
+.sh p{margin:3px 0 0;color:var(--tx2);font-size:13.5px}
+.im{display:block;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--s1)}
+.im img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:rgba(0,0,0,.6);font:650 11.5px/1 var(--font);letter-spacing:.01em;z-index:1}
+.seg{display:flex;gap:3px;margin-top:8px}
+.seg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}
+.seg i.on{background:#fff}
+.pill{flex:none;display:flex;align-items:center;gap:10px;height:38px;padding:0 4px 0 14px;border-radius:19px;background:var(--s2);font:650 14px/1 var(--font);transition:transform 160ms var(--eo)}
+.pill em{font-style:normal;height:30px;padding:0 14px;border-radius:15px;background:#fff;color:#000;display:grid;place-items:center}
+.press{transition:transform 160ms var(--eo)}
+.press:active,.pill:active{transform:scale(.97)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.row b{display:block;font:700 17px/1.2 var(--disp)}
+.row .s{display:block;margin-top:2px;color:var(--tx2);font-size:13px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:16px;background:#fff;color:#000;font:700 16px/1 var(--disp);transition:transform 160ms var(--eo)}
+.cta:active{transform:scale(.97)}
+.ghost{display:inline-flex;align-items:center;height:40px;padding:0 4px;color:var(--tx2);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#000;padding:12px 18px;border-radius:14px;font:600 14px/1.2 var(--font);transition:opacity .3s var(--eo),transform .3s var(--eo);pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 1. витрина разделами */
+.sb1{position:sticky;top:0;z-index:5;padding:12px 0 16px;background:linear-gradient(#000 72%,rgba(0,0,0,0))}
+.cb{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 14px}
+.cb::-webkit-scrollbar{display:none}
+.cb .ind{position:absolute;top:0;left:0;height:36px;border-radius:18px;background:#fff;transition:transform 420ms var(--eo),width 420ms var(--eo)}
+.cb button{position:relative;z-index:1;flex:none;height:36px;padding:0 14px;border-radius:18px;color:var(--tx2);font:600 14px/36px var(--font);transition:color 300ms var(--eo)}
+.cb button[aria-current=true]{color:#000}
+.s1{padding-top:8px;scroll-margin-top:0}
+.s1+.s1{margin-top:26px}
+.ev1{display:block;width:calc(100% - 32px);margin:0 16px}
+.ev1 .row{margin-top:10px}
+.cdt{top:auto;bottom:8px;gap:4px;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;padding:0 16px}
+.mc{display:block}
+.mc .im{border-radius:14px}
+.mc b{display:block;margin-top:8px;font:700 15px/1.2 var(--disp)}
+.mc .p{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px;color:var(--tx2);font-size:13px}
+.mc .p .num{color:var(--tx);font-weight:600}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.sc1{flex:none;width:78%;scroll-snap-align:start}
+.bign{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:1}
+.bign b{display:block;font:800 34px/1 var(--disp);letter-spacing:-.03em}
+.bign span{display:block;margin-top:3px;color:rgba(255,255,255,.75);font-size:12.5px}
+.gf1{display:block;width:calc(100% - 32px);margin:0 16px;border-radius:18px;overflow:hidden;background:var(--s1)}
+.gf1 .im{aspect-ratio:21/9;border-radius:0}
+.gf1 .tx{padding:12px 16px 16px}
+.gf1 b{display:block;font:700 18px/1.2 var(--disp)}
+.gf1 p{margin:4px 0 12px;color:var(--tx2);font-size:14px}
+.gf1 em{font-style:normal;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:20px;background:#fff;color:#000;font:700 14.5px/1 var(--disp)}
+
+/* 2. сравнение */
+.l2{position:relative;padding:0 12px;display:grid;gap:8px}
+.r2{border-radius:18px;background:var(--s1);overflow:hidden}
+.r2h{display:flex;gap:12px;align-items:center;width:100%;padding:8px 12px 8px 8px}
+.r2h .im{flex:none;width:118px;border-radius:11px}
+.r2h .t{flex:1}
+.r2h b{display:block;font:700 16px/1.2 var(--disp)}
+.r2h .ev{display:block;margin-top:2px;color:var(--amb);font-size:12px;white-space:nowrap}
+.mt{display:grid;gap:1px;margin-top:5px;font-size:12.5px;color:var(--tx3)}
+.mt>span{white-space:nowrap}
+.mt span{transition:color 300ms var(--eo)}
+.mt span.k{color:var(--tx)}
+.rk{display:inline-flex;gap:2px;margin-right:4px;vertical-align:1px}
+.rk i{width:4px;height:9px;border-radius:1px;background:rgba(255,255,255,.18)}
+.rk i.on{background:currentColor}
+.r2h .pr{flex:none;font:700 15px/1 var(--disp);text-align:right}
+.r2h .pr small{display:block;margin-top:4px;color:var(--tx3);font:500 11.5px/1 var(--font)}
+.r2x{display:grid;grid-template-rows:0fr;transition:grid-template-rows 420ms var(--eo)}
+.r2.open .r2x{grid-template-rows:1fr}
+.r2x>div{overflow:hidden}
+.r2x .in{padding:4px 12px 14px}
+.r2x p{margin:10px 2px 0;color:var(--tx2);font-size:13.5px}
+.r2x .row{margin-top:12px}
+
+/* 3. подбор */
+.q3{margin:0 12px;padding:18px 16px 18px;border-radius:22px;background:var(--s1);overflow:hidden}
+.qhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qhd small{color:var(--tx3);font-size:13px}
+.qp{display:flex;gap:4px;margin-top:10px}
+.qp i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.qp i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 420ms var(--eo)}
+.qp i.on::after{transform:none}
+.qs{margin-top:16px}
+.qs h3{margin:0 0 12px;font:750 22px/1.15 var(--disp);letter-spacing:-.02em}
+.qo{display:flex;align-items:center;gap:12px;width:100%;padding:14px 14px;border-radius:16px;background:var(--s2);transition:transform 160ms var(--eo),background 200ms}
+.qo+.qo{margin-top:6px}
+.qo:active{transform:scale(.98)}
+.qo span{flex:1}
+.qo b{display:block;font:650 15.5px/1.25 var(--font)}
+.qo small{display:block;margin-top:2px;color:var(--tx2);font-size:13px}
+.qo svg{flex:none;width:18px;height:18px;color:var(--tx3)}
+.qb{margin-top:6px}
+.rs .im{border-radius:14px}
+.rs ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--tx2)}
+.rs li{display:flex;gap:8px}
+.rs li::before{content:"";flex:none;width:5px;height:5px;margin-top:8px;border-radius:50%;background:var(--tx3)}
+.alt{display:flex;gap:12px;align-items:center;width:100%;margin-top:14px;padding:8px;border-radius:14px;background:var(--s2)}
+.alt .im{width:86px;flex:none;border-radius:9px}
+.alt>span:not(.im){flex:1;font-size:13px;color:var(--tx2)}
+.alt svg{flex:none;width:18px;height:18px;color:var(--tx3)}
+.alt b{display:block;color:var(--tx);font:650 14.5px/1.2 var(--font)}
+
+/* 4. своя сумма */
+.st4{position:relative;margin:0 12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--s1)}
+.st4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 600ms var(--eo),transform 1200ms var(--eo)}
+.st4 img.on{opacity:1;transform:none}
+.st4::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.st4 .bign{left:18px}
+.st4 .bign b{font-size:46px}
+.i4{padding:16px 18px 0}
+.i4 .rw{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--tx2)}
+.i4 .rw b{color:var(--tx);font-weight:600}
+.rg{position:relative;margin:18px 0 0;height:44px}
+.rg input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.rg input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,20%),rgba(255,255,255,.16) var(--p,20%))}
+.rg input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,20%),rgba(255,255,255,.16) var(--p,20%))}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08)}
+.rg input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+.tk{position:relative;height:16px;margin:0 14px;color:var(--tx3);font-size:11.5px}
+.tk span{position:absolute;transform:translateX(-50%)}
+.pre{display:flex;gap:6px;margin-top:14px}
+.pre button{flex:1;height:38px;border-radius:12px;background:var(--s2);text-align:center;font:650 14px/1 var(--font);transition:background 200ms,color 200ms}
+.pre button[aria-pressed=true]{background:#fff;color:#000}
+.i4 .cta{margin-top:16px}
+.i4 .fine{margin:10px 2px 0;color:var(--tx3);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}}
+</style></head><body><div class="wrap">
+
+<header class="top"><h1>Каталог: 4 варианта</h1>
+<p>Все варианты живые. Их можно совмещать, например так:</p>
+<ol><li><b>Основа</b>: витрина (1) или сравнение (2).</li><li><b>Сверху</b>: подбор за 3 вопроса (3) для новичков.</li><li><b>В разделе «На сумму»</b>: своя сумма с ползунком (4) вместо или вместе с готовыми суммами.</li></ol></header>
+
+<!-- 1 -->
+<section class="v"><div class="vh"><span class="no">1</span><div><h2>Витрина разделами</h2><p>Всё на одной ленте. Вкладки сверху прилипают и подсвечивают раздел, который сейчас на экране. Карты сеткой по две, картинка видна целиком.</p></div></div>
+<div class="ph" id="v1">
+ <div class="pt"><h2>Каталог</h2></div>
+ <div class="sb1"><div class="cb" id="cb1"><span class="ind" id="ind1"></span><button data-go="s1e" aria-current="true">Событие</button><button data-go="s1m">Карты</button><button data-go="s1s">На сумму</button><button data-go="s1g">Подарки</button></div></div>
+ <section class="s1" id="s1e"><div class="sh"><h3>Событие</h3><p>Только до конца недели</p></div>
+  <button class="ev1 press" data-buy="storm"><span class="im"><img src="img/armory.webp" alt=""><span class="tag">Событие</span><span class="tag cdt">Закончится через <span class="num" data-cd>6 д 14:22:05</span></span></span>
+  <span class="row"><span><b>Арсенал: Буря</b><span class="s">Вынос от 6 млн и весь лут</span></span><span class="pill"><span class="num">2 699 ₽</span><em>Купить</em></span></span></button></section>
+ <section class="s1" id="s1m"><div class="sh"><h3>Карты</h3><p>Цена за один рейд с отрядом</p></div><div class="g2" id="g2"></div></section>
+ <section class="s1" id="s1s"><div class="sh"><h3>На сумму</h3><p>Отряд собирает коэны на любых картах</p></div><div class="hs" id="hs1"></div></section>
+ <section class="s1" id="s1g"><div class="sh"><h3>Подарки</h3><p>Друг сам выберет время рейда</p></div>
+  <button class="gf1 press" data-buy="gift"><span class="im"><img src="img/raid.webp" alt="" loading="lazy"></span><span class="tx"><b>Рейд в подарок</b><p>Сигнальная ракета другу в Telegram. Цена как у выбранной карты.</p><em>Выбрать подарок</em></span></button></section>
+</div></section>
+
+<!-- 2 -->
+<section class="v"><div class="vh"><span class="no">2</span><div><h2>Сравнение</h2><p>Список с параметрами: риск, цель на рейд, время и цена за миллион. Сортировка переставляет строки, нажатие раскрывает карту целиком.</p></div></div>
+<div class="ph" id="v2">
+ <div class="pt"><h2>Каталог</h2></div>
+ <div class="sb1" style="position:static;padding-bottom:12px"><div class="cb" id="so2"><span class="ind" id="ind2"></span><button data-sort="price" aria-current="true">Дешевле</button><button data-sort="goal">Богаче</button><button data-sort="risk">Спокойнее</button><button data-sort="eff">Выгоднее</button></div></div>
+ <div class="l2" id="l2"></div>
+</div></section>
+
+<!-- 3 -->
+<section class="v"><div class="vh"><span class="no">3</span><div><h2>Подбор за 3 вопроса</h2><p>Блок для новичка в начале каталога. Три ответа — и одна подходящая услуга с объяснением, почему она, плюс запасной вариант.</p></div></div>
+<div class="ph" id="v3" style="padding-top:12px"><div class="q3"><div class="qhd"><b style="font:700 15px/1.2 var(--disp)">Не знаешь, что взять?</b><small id="qn">1 из 3</small></div><div class="qp" id="qp"><i class="on"></i><i></i><i></i></div><div class="qs" id="qs"></div></div></div></section>
+
+<!-- 4 -->
+<section class="v"><div class="vh"><span class="no">4</span><div><h2>Своя сумма: чем вывезти</h2><p>Ползунок от 5 до 200 млн. Чем больше сумма, тем крупнее транспорт на картинке: рюкзак, сани, пикап, вертолёт. Цена и срок считаются сразу.</p></div></div>
+<div class="ph" id="v4" style="padding-top:16px"><div class="sh"><h3>На сумму</h3><p>Сколько коэнов вывезти</p></div>
+ <div class="st4" id="st4"><img data-t="0" src="img/n5.webp" alt="" class="on"><img data-t="1" src="img/n10.webp" alt=""><img data-t="2" src="img/n50.webp" alt=""><img data-t="3" src="img/n100.webp" alt=""><div class="bign"><b class="num" id="m4">10 млн</b><span>коэнов</span></div></div>
+ <div class="i4"><div class="rw"><span id="tr4">Вывезем на санях</span><span id="es4" class="num">≈ 3 рейда</span></div>
+  <div class="rg"><input type="range" id="rg4" min="0" max="1000" step="1" value="188" aria-label="Сумма, млн коэнов" aria-valuetext="10 млн"></div>
+  <div class="tk" id="tk4"></div>
+  <div class="pre" id="pre4"><button data-m="5">5</button><button data-m="10" aria-pressed="true">10</button><button data-m="50">50</button><button data-m="100">100</button><button data-m="200">200</button></div>
+  <button class="cta" id="b4">Купить · 4 490 ₽</button>
+  <p class="fine">Цены между готовыми суммами считаются по шкале, они для примера.</p></div>
+</div></section>
+
+</div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,EO='cubic-bezier(.23,1,.32,1)';
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(n);
+const mln=x=>(Math.round(x*10)/10).toLocaleString('ru-RU');
+const pl=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
+const RAIDS=['рейд','рейда','рейдов'];
+const hap=()=>{try{Telegram.WebApp.HapticFeedback.selectionChanged()}catch(e){}};
+let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)};
+const PASS_N=5,seg=f=>`<span class="seg" aria-hidden="true">${Array.from({length:PASS_N},(_,i)=>`<i class="${i<f?'on':''}"></i>`).join('')}</span>`;
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+/* данные: риск 1–3, цель в млн за рейд, минут на рейд — примеры для макета */
+const M=[
+ {id:'farm',name:'Ферма',sub:'Спокойный фарм',price:990,goal:1.5,risk:1,min:25,pass:2},
+ {id:'valley',name:'Долина',sub:'Лут, ключи и кейсы',price:1490,goal:2.5,risk:1,min:30,pass:0},
+ {id:'tv',name:'Телецентр',sub:'Ценные комнаты и сейфы',price:1990,goal:3.5,risk:2,min:35,pass:4},
+ {id:'north',name:'Нортридж',sub:'Город, высокий риск',price:2290,goal:4.5,risk:3,min:40,pass:1},
+ {id:'airport',name:'Аэропорт',sub:'Новая карта',price:2490,goal:4,risk:2,min:35,pass:0,nw:1},
+ {id:'armory',name:'Арсенал',sub:'Самая богатая карта',price:4999,goal:10,risk:3,min:45,pass:0}];
+const EV={id:'storm',name:'Арсенал: Буря',sub:'Событие',price:2699,goal:6,risk:3,min:45,pass:0,img:'armory',ev:1};
+const SUMS=[{m:5,price:2490,img:'n5'},{m:10,price:4490,img:'n10'},{m:50,price:19990,img:'n50'},{m:100,price:37990,img:'n100'}];
+const RISK=['','спокойная','средний риск','высокий риск'];
+const img=m=>`img/${m.img||m.id}.webp`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b)toast('Демо: откроется экран покупки')});
+
+/* обратный отсчёт события */
+const END=Date.now()+((6*24+14)*3600+22*60+5)*1000;
+const tick=()=>{let s=Math.max(0,Math.round((END-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const p=n=>String(n).padStart(2,'0');
+ document.querySelectorAll('[data-cd]').forEach(el=>el.textContent=`${d} д ${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`);
+ document.querySelectorAll('[data-cds]').forEach(el=>el.textContent=`${d} д ${Math.floor(s/3600)} ч`)};
+tick();setInterval(tick,1000);
+
+/* плавающая подложка под активной вкладкой */
+function slideInd(bar,ind,btn){ind.style.width=btn.offsetWidth+'px';ind.style.transform=`translateX(${btn.offsetLeft}px)`;
+ bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b===btn));
+ const l=btn.offsetLeft-bar.clientWidth/2+btn.offsetWidth/2;bar.scrollTo({left:l,behavior:reduce?'auto':'smooth'})}
+
+/* ===== 1. витрина ===== */
+$('g2').innerHTML=M.map(m=>`<button class="mc press" data-buy="${m.id}"><span class="im"><img src="${img(m)}" alt="" loading="lazy">${m.nw?'<span class="tag">Новая</span>':''}</span><b>${m.name}</b><span class="p"><span>${m.sub}</span></span><span class="p"><span class="num">${fmt(m.price)} ₽</span><span>пропуск ${Math.min(m.pass,5)}/5</span></span>${seg(Math.min(m.pass,5))}</button>`).join('');
+$('hs1').innerHTML=SUMS.map(s=>`<button class="sc1 press" data-buy="m${s.m}"><span class="im"><img src="img/${s.img}.webp" alt="" loading="lazy"><span class="bign"><b>${s.m} млн</b><span>коэнов</span></span></span><span class="row" style="margin-top:10px"><span class="s num" style="margin:0">≈ ${Math.ceil(s.m/4)} ${pl(Math.ceil(s.m/4),RAIDS)}</span><span class="pill"><span class="num">${fmt(s.price)} ₽</span><em>Купить</em></span></span></button>`).join('');
+(()=>{const bar=$('cb1'),ind=$('ind1'),B=[...bar.querySelectorAll('button')];let lock=0;
+ requestAnimationFrame(()=>slideInd(bar,ind,B[0]));
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=$(b.dataset.go);lock=Date.now()+900;slideInd(bar,ind,b);hap();
+  scrollTo({top:s.getBoundingClientRect().top+scrollY-62,behavior:reduce?'auto':'smooth'})});
+ const vis=new Map();const io=new IntersectionObserver(es=>{es.forEach(x=>vis.set(x.target.id,x.isIntersecting));if(Date.now()<lock)return;
+  const id=['s1e','s1m','s1s','s1g'].find(k=>vis.get(k));if(id){const b=B.find(b=>b.dataset.go===id);if(b.getAttribute('aria-current')!=='true')slideInd(bar,ind,b)}},{rootMargin:'-70px 0px -55% 0px'});
+ B.forEach(b=>io.observe($(b.dataset.go)));addEventListener('resize',()=>slideInd(bar,ind,B.find(b=>b.getAttribute('aria-current')==='true')))})();
+
+/* ===== 2. сравнение ===== */
+(()=>{const L=[EV,...M],l2=$('l2'),bar=$('so2'),ind=$('ind2');let key='price';
+ const eff=m=>Math.round(m.price/m.goal);
+ const SORT={price:(a,b)=>a.price-b.price,goal:(a,b)=>b.goal-a.goal,risk:(a,b)=>a.risk-b.risk||a.price-b.price,eff:(a,b)=>eff(a)-eff(b)};
+ l2.innerHTML=L.map(m=>`<div class="r2" data-id="${m.id}"><button class="r2h" aria-expanded="false"><span class="im"><img src="${img(m)}" alt="" loading="lazy"></span><span class="t"><b>${m.name}</b>${m.ev?'<span class="ev">Событие · ещё <span class="num" data-cds></span></span>':''}<span class="mt"><span data-k="risk"><span class="rk">${[1,2,3].map(i=>`<i class="${i<=m.risk?'on':''}"></i>`).join('')}</span>${RISK[m.risk]}</span><span><span data-k="goal">от ${mln(m.goal)} млн</span> · ≈ ${m.min} мин</span><span data-k="eff">${fmt(eff(m))} ₽ за 1 млн</span></span></span><span class="pr num" data-k="price">${fmt(m.price)} ₽<small>за рейд</small></span></button>
+  <div class="r2x"><div><div class="in"><span class="im"><img src="${img(m)}" alt="" loading="lazy"></span><p>${m.ev?'Событие. Вынос от 6 млн коэнов и весь лут с карты.':`${m.sub}. Цель на рейд: от ${mln(m.goal)} млн коэнов и весь лут с карты.`}</p>${m.ev?'':`${seg(Math.min(m.pass,5))}<p style="margin-top:6px">Пропуск: ${Math.min(m.pass,5)} из 5 осколков</p>`}<div class="row"><span class="s">Отряд из трёх игроков</span><button class="pill" data-buy="${m.id}"><span class="num">${fmt(m.price)} ₽</span><em>Купить</em></button></div></div></div></div></div>`).join('');
+ tick();
+ const mark=()=>l2.querySelectorAll('[data-k]').forEach(s=>s.classList.toggle('k',s.dataset.k===key));
+ const order=anim=>{const R=[...l2.children],first=new Map(R.map(r=>[r,r.getBoundingClientRect().top]));
+  L.slice().sort(SORT[key]).forEach(m=>l2.appendChild(l2.querySelector(`[data-id="${m.id}"]`)));mark();
+  if(!anim||reduce)return;R.forEach((r,i)=>{const d=first.get(r)-r.getBoundingClientRect().top;if(d)r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:520,easing:EO,delay:Math.min(i,6)*18})})};
+ order(false);requestAnimationFrame(()=>slideInd(bar,ind,bar.querySelector('[aria-current=true]')));
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.sort===key)return;key=b.dataset.sort;slideInd(bar,ind,b);hap();order(true)});
+ l2.addEventListener('click',e=>{const h=e.target.closest('.r2h');if(!h)return;const r=h.parentNode,o=!r.classList.contains('open');
+  l2.querySelectorAll('.r2.open').forEach(x=>{if(x!==r){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')}});
+  r.classList.toggle('open',o);h.setAttribute('aria-expanded',o)})})();
+
+/* ===== 3. подбор ===== */
+(()=>{const Q=[
+  {h:'Что нужно?',o:[['koen','Коэны на склад','Чем больше, тем лучше'],['keys','Ключи, кейсы, редкий лут','Конкретные вещи, а не сумма'],['learn','Спокойно пройти с отрядом','Научиться и не потерять снаряжение']]},
+  {h:'Сколько есть времени?',o:[['one','Один рейд','Около получаса'],['eve','Вечер','Три рейда подряд'],['days','Несколько дней','Можно растянуть']]},
+  {h:'Какой бюджет?',o:[['low','До 1 500 ₽',''],['mid','До 5 000 ₽',''],['any','Не важно','Посоветуем лучшее']]}];
+ const CAP={low:1500,mid:5000,any:1e9},qs=$('qs');let st=0,A=[];
+ const opt=(it,q)=>({it,q,total:it.price*q,coins:(it.goal||it.m)*(it.m?1:q)});
+ function rec(){const [n,t,b]=A,cap=CAP[b],want=t==='one'?1:t==='eve'?3:5;
+  const fit=it=>{let q=want;while(q>1&&it.price*q>cap)q--;return opt(it,q)};
+  let C=M.map(fit);
+  if(n==='koen'&&t==='days')C=C.concat(SUMS.map(s=>opt({id:'m'+s.m,name:s.m+' млн коэнов',price:s.price,m:s.m,img:s.img,sum:1},1)));
+  C=C.filter(c=>c.total<=cap);if(!C.length)C=[fit(M[0])];
+  const pri=n==='keys'?['valley','tv','airport','armory','north','farm']:n==='learn'?['farm','valley','tv','airport','north','armory']:null;
+  C.sort(pri?(a,b)=>pri.indexOf(a.it.id)-pri.indexOf(b.it.id):(a,b)=>b.coins-a.coins||a.total-b.total);
+  return C.slice(0,2)}
+ const why=c=>{const it=c.it;if(it.sum)return[`Отряд сам решит, на каких картах собирать ${it.m} млн`,'Можно растянуть на несколько дней','Деньги уйдут отряду, только когда подтвердишь вынос'];
+  return[`${RISK[it.risk][0].toUpperCase()+RISK[it.risk].slice(1)}: ${it.risk===1?'снаряжение почти не рискует':it.risk===2?'отряд прикроет':'зато больше лута'}`,c.q<(A[1]==='one'?1:A[1]==='eve'?3:5)?`В бюджет помещается ${c.q} ${pl(c.q,RAIDS)}, ≈ ${it.min*c.q} мин`:`${c.q} ${pl(c.q,RAIDS)} ≈ ${it.min*c.q} мин`,`Вынос от ${mln(it.goal*c.q)} млн коэнов`,A[2]==='any'?'Лучшее по выносу':`${fmt(c.total)} ₽ — в бюджете`]};
+ const card=c=>`<div class="rs"><span class="im"><img src="${img(c.it)}" alt=""></span><div class="row"><span><b>${c.it.name}${c.q>1?` × ${c.q}`:''}</b><span class="s">${c.it.sum?'Сопровождение на сумму':c.it.sub}</span></span><button class="pill" data-buy="${c.it.id}"><span class="num">${fmt(c.total)} ₽</span><em>Купить</em></button></div><ul>${why(c).map(w=>`<li>${w}</li>`).join('')}</ul></div>`;
+ function render(dir){const prev=qs.firstElementChild;let h;
+  if(st<3){const q=Q[st];h=`<div><h3>${q.h}</h3>${q.o.map(o=>`<button class="qo" data-a="${o[0]}"><span><b>${o[1]}</b>${o[2]?`<small>${o[2]}</small>`:''}</span>${chev}</button>`).join('')}${st?'<button class="ghost qb" data-back>Назад</button>':''}</div>`}
+  else{const [a,b]=rec();h=`<div><h3>Тебе подойдёт</h3>${card(a)}${b?`<button class="alt" data-buy="${b.it.id}"><span class="im"><img src="${img(b.it)}" alt=""></span><span><b>${b.it.name}${b.q>1?` × ${b.q}`:''}</b>Запасной вариант · ${fmt(b.total)} ₽</span>${chev}</button>`:''}<button class="ghost qb" data-again>Пройти заново</button></div>`}
+  $('qn').textContent=st<3?`${st+1} из 3`:'Готово';[...$('qp').children].forEach((i,k)=>i.classList.toggle('on',k<=st));
+  const go=()=>{qs.innerHTML=h;if(!reduce&&dir)qs.firstElementChild.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:380,easing:EO})};
+  if(prev&&dir&&!reduce)prev.animate([{opacity:1},{opacity:0,transform:`translateX(${-dir*28}px)`}],{duration:160,easing:'ease-in'}).onfinish=go;else go()}
+ qs.addEventListener('click',e=>{const o=e.target.closest('[data-a]');if(o){A[st]=o.dataset.a;st++;hap();render(1);return}
+  if(e.target.closest('[data-back]')){st--;render(-1);return}if(e.target.closest('[data-again]')){st=0;A=[];render(-1)}});
+ render(0)})();
+
+/* ===== 4. своя сумма ===== */
+(()=>{const rg=$('rg4'),K=Math.log(40),PTS=[[5,2490],[10,4490],[50,19990],[100,37990],[200,72990]];
+ const TR=[[0,'Вывезем в рюкзаке'],[10,'Вывезем на санях'],[50,'Вывезем в кузове пикапа'],[100,'Вывезем вертолётом']];
+ const toM=v=>{const x=5*Math.exp(K*v/1000);return x<20?Math.round(x):x<100?Math.round(x/5)*5:Math.round(x/10)*10};
+ const toV=m=>Math.round(1000*Math.log(m/5)/K);
+ const price=m=>{let i=1;while(i<PTS.length-1&&m>PTS[i][0])i++;const[a,pa]=PTS[i-1],[b,pb]=PTS[i];return Math.round((pa+(pb-pa)*(m-a)/(b-a))/100)*100-10};
+ const tIdx=m=>m>=100?3:m>=50?2:m>=10?1:0;
+ $('tk4').innerHTML=[5,10,50,100,200].map(m=>`<span style="left:${toV(m)/10}%">${m}</span>`).join('');
+ let last=-1,lastM=0;
+ function upd(){const v=+rg.value,m=toM(v),t=tIdx(m);rg.style.setProperty('--p',v/10+'%');
+  if(m===lastM&&t===last)return;lastM=m;
+  $('m4').textContent=m+' млн';rg.setAttribute('aria-valuetext',m+' млн коэнов');
+  const r=Math.max(1,Math.ceil(m/4)),ev=Math.ceil(r/4);$('es4').textContent=`≈ ${r} ${pl(r,RAIDS)} · ${ev} ${pl(ev,['вечер','вечера','вечеров'])}`;
+  $('b4').textContent=`Купить · ${fmt(price(m))} ₽`;
+  $('pre4').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+  if(t!==last){$('tr4').textContent=TR[t][1];$('st4').querySelectorAll('img').forEach(i=>i.classList.toggle('on',+i.dataset.t===t));if(last>=0)hap();last=t}}
+ rg.addEventListener('input',upd);upd();
+ $('pre4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const to=toV(+b.dataset.m),from=+rg.value;
+  if(reduce){rg.value=to;upd();return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);rg.value=Math.round(from+(to-from)*e);upd();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ $('b4').addEventListener('click',()=>toast('Демо: откроется экран покупки'))})();
+</script></body></html>

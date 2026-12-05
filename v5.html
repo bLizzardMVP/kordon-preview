@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 5 — Фрагмент</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Geist',system-ui,sans-serif}
+.top{padding:12px 20px 0}
+.top h1{margin:0;font:600 28px/1.12 var(--font);letter-spacing:-.03em;max-width:15ch}
+.seg{display:flex;gap:4px;margin:18px 16px 0;padding:4px;border-radius:14px;background:var(--s1);position:relative}
+.seg button{flex:1;height:36px;border-radius:10px;font:500 14px/1 var(--font);color:var(--tx2);position:relative;z-index:1;transition:color 200ms var(--ease-out)}
+.seg button[aria-pressed=true]{color:var(--tx)}
+.seg .k{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:10px;background:var(--s3);transition:transform 300ms var(--ease-out)}
+.feat{display:flex;gap:14px;align-items:center;margin:18px 16px 0;padding:14px;border-radius:18px;background:var(--s1);width:calc(100% - 32px);text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
+.feat .im{width:84px;height:84px;border-radius:14px;overflow:hidden;flex:none}
+.feat img{width:100%;height:100%;object-fit:cover}
+.feat b{display:block;font:600 18px/1.2 var(--font)}
+.feat span{display:block;color:var(--tx2);font-size:14px;margin-top:4px}
+.feat .p{display:block;margin-top:8px;font:600 16px/1 var(--font);color:var(--tx)}
+.tbl{margin:22px 16px 0}
+.tbl .hd{display:flex;justify-content:space-between;padding:0 4px 8px;color:var(--tx3);font-size:13px;border-bottom:1px solid var(--line)}
+.r{display:flex;align-items:center;gap:14px;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left;transition:opacity 160ms var(--ease-out)}
+.r:active{opacity:.6}
+.r .im{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none}
+.r img{width:100%;height:100%;object-fit:cover}
+.r .t{flex:1}
+.r b{display:block;font:550 16px/1.2 var(--font)}
+.r span{display:block;color:var(--tx2);font-size:13px;margin-top:2px}
+.r .p{font:550 16px/1 var(--font)}
+.r .g{display:block;text-align:right;color:var(--tx3);font-size:13px;margin-top:4px}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <div class="top"><h1>Сопровождение в Arena Breakout Mobile</h1></div>
+  <div class="seg" id="seg"><span class="k" id="k"></span><button aria-pressed="true">Все</button><button aria-pressed="false">Карты</button><button aria-pressed="false">События</button></div>
+  <button class="feat" data-map="armory"><span class="im"><img src="img/armory-s.webp" alt=""></span><span><b>Арсенал: Буря</b><span>Событие · вынос от 6 млн коэнов и весь лут</span><span class="p num">2 699 ₽ за рейд</span></span></button>
+  <div class="tbl"><div class="hd"><span>Карта</span><span>Цена за рейд · цель</span></div><div id="maps"></div></div>
+  <p class="note">Пример 5 из 10. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt,short}=PB;
+document.getElementById('maps').innerHTML=MAPS.slice(1).map(m=>`<button class="r" data-map="${m.id}"><span class="im"><img src="${m.th}" alt=""></span><span class="t"><b>${m.name}</b><span>${m.sub}</span></span><span><span class="p num">${fmt(m.price)} ₽</span><span class="g num">${short(m.goal)}</span></span></button>`).join('');
+const bs=[...document.querySelectorAll('#seg button')];bs.forEach((b,i)=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('k').style.transform=`translateX(calc(${i*100}% + ${i*4}px))`}));
+PB.init({mode:'push'});
+}</script>
+</body></html>

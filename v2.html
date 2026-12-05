@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 2 — Полки</title>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Wix Madefor Display',system-ui,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 14px}
+.top h1{margin:0;font:750 32px/1 var(--font);letter-spacing:-.025em}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--s2);display:grid;place-items:center;color:var(--tx2)}
+.ava svg{width:22px;height:22px}
+.hero{display:block;width:calc(100% - 32px);margin:0 16px;text-align:left}
+.hero .im{height:212px;border-radius:20px;overflow:hidden;background:var(--s1)}
+.hero .im img{width:100%;height:100%;object-fit:cover}
+.hero .cap{display:flex;align-items:center;gap:12px;margin-top:12px}
+.hero .cap .t{flex:1}
+.hero .cap b{display:block;font:700 19px/1.2 var(--font)}
+.hero .cap span{display:block;color:var(--tx2);font-size:14px;margin-top:2px}
+.get{flex:none;height:34px;padding:0 16px;border-radius:17px;background:var(--s3);color:var(--tx);display:flex;align-items:center;font-weight:700;font-size:15px}
+.shelf{margin-top:30px}
+.shelf h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 20px 12px;font:750 22px/1.1 var(--font);letter-spacing:-.015em}
+.shelf h2 a{font:500 16px/1 var(--font);color:var(--tx2);text-decoration:none}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.tile{flex:none;width:156px;scroll-snap-align:start;text-align:left}
+.tile .im{width:156px;height:156px;border-radius:18px;overflow:hidden;background:var(--s1);transition:transform 200ms var(--ease-out)}
+.tile:active .im{transform:scale(.96)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile b{display:block;margin-top:9px;font:650 16px/1.2 var(--font)}
+.tile span{display:block;color:var(--tx2);font-size:14px;margin-top:2px}
+.sum{flex:none;width:228px;height:132px;border-radius:20px;background:var(--s1);padding:16px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
+.sum b{font:750 34px/1 var(--font);letter-spacing:-.03em}
+.sum span{color:var(--tx2);font-size:14px}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <div class="top"><h1>Главная</h1><span class="ava" aria-label="Профиль"></span></div>
+  <button class="hero" data-map="armory"><span class="im" data-src style="display:block"><img src="img/armory.webp" alt=""></span>
+    <span class="cap"><span class="t"><b>Арсенал: Буря</b><span>Событие · вынос от 6 млн коэнов</span></span><span class="get num">2 699 ₽</span></span></button>
+  <section class="shelf"><h2>Карты <a href="#">Все</a></h2><div class="row" id="maps"></div></section>
+  <section class="shelf"><h2>Сопровождение на сумму</h2><div class="row" id="sums"></div></section>
+  <p class="note">Пример 2 из 10. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt,svg}=PB;
+document.querySelector('.ava').innerHTML=svg('user',1.8);
+document.getElementById('maps').innerHTML=MAPS.slice(1).map(m=>`<button class="tile" data-map="${m.id}"><span class="im" data-src style="display:block"><img src="${m.th}" alt=""></span><b>${m.name}</b><span class="num">от ${fmt(m.price)} ₽</span></button>`).join('');
+document.getElementById('sums').innerHTML=[[3,'farm'],[6,'armory'],[10,'north']].map(([k,id])=>`<button class="sum" data-map="${id}" data-mode="expand" data-src><b>${k} млн</b><span>коэнов за заказ · под гарантом</span></button>`).join('');
+PB.init({mode:'zoom',rad:18,hideSrc:true});
+}</script>
+</body></html>

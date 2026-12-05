@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сборка: полки, афиша, пропуска</title>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500..800&family=Wix+Madefor+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Wix Madefor Text',system-ui,sans-serif;--disp:'Wix Madefor Display',system-ui,sans-serif}
+.home{padding-bottom:100px}
+/* афиша */
+.hero{position:relative;height:372px}
+.hs{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden}
+.slide>.im,.slide>.slices{position:absolute;inset:0}
+.slide>.im img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s linear}
+.slide.on>.im img{transform:none}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 66%,#000 100%);pointer-events:none}
+.slide.dim>.im img{opacity:.42}
+.hcard{position:absolute;top:30px;left:50%;width:256px;margin-left:-128px;z-index:1;transform:perspective(900px) rotateX(10deg) rotateY(-16deg) rotate(-4deg)}
+.slide .tx{position:absolute;left:20px;right:20px;bottom:22px;z-index:2}
+.slide h2{margin:0;font:750 34px/1.02 var(--disp);letter-spacing:-.025em;max-width:13ch}
+.slide p{margin:8px 0 0;color:rgba(255,255,255,.8);font-size:15px;max-width:32ch}
+.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;margin-top:18px;border-radius:25px;background:#fff;color:#000;font:700 16px/1 var(--disp);transition:transform 160ms var(--ease-out)}
+.buy:active{transform:scale(.96)}
+.bars{position:absolute;top:12px;left:16px;right:16px;z-index:3;display:flex;gap:6px}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.bars i.done::after{transform:none}
+.bars i.run::after{animation:fill 6s linear forwards}
+.hero.hold .bars i.run::after,.hero.paused .bars i.run::after{animation-play-state:paused}
+@keyframes fill{to{transform:none}}
+/* пропуск: пластиковая карта-ключ */
+.card{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.card text{font-family:var(--disp)}
+.card .t1{font-size:11.5px;font-weight:600;fill:rgba(255,255,255,.86)}
+.card .t2{font-size:27px;font-weight:750;fill:#fff;letter-spacing:-.4px}
+.card .t3{font-size:24px;font-weight:800;fill:#fff;letter-spacing:-.4px}
+.card .edge{fill:none;stroke:rgba(255,255,255,.24);stroke-width:1}
+.card .pc{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.94);transition:transform 760ms var(--ease-drawer),opacity 240ms var(--ease-out)}
+.card .sh.on .pc{opacity:1;transform:none}
+.card .sock{fill:rgba(0,0,0,.5);stroke:rgba(255,255,255,.42);stroke-width:1;stroke-dasharray:3 4;transition:opacity 300ms}
+.card .sh.on .sock{opacity:0}
+.card .ghost{opacity:.3;transition:opacity 300ms}
+.card .sh.on .ghost{opacity:0}
+.card .crack{fill:none;stroke:#000;stroke-opacity:.85;stroke-width:1.7;stroke-linejoin:round;transition:stroke-opacity 700ms var(--ease-out) 350ms}
+.card.full .crack{stroke-opacity:0}
+.card .wp{fill:none;stroke:#000;stroke-width:112;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 950ms var(--ease-drawer)}
+.card .wp.on{stroke-dashoffset:0}
+.card .mud{transition:opacity 800ms var(--ease-out) 500ms}
+.card.full .mud{opacity:0}
+.card .gl{transform:translateX(-360px)}
+.card.shine .gl{animation:shine 1300ms var(--ease-io) 350ms both}
+@keyframes shine{from{transform:translateX(-360px)}to{transform:translateX(360px)}}
+/* фильтры */
+.chips{position:sticky;top:0;z-index:6;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#000;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:40px;padding:0 16px;border-radius:20px;background:var(--s2);color:var(--tx2);font:600 15px/1 var(--font);transition:background 240ms var(--ease-out),color 240ms var(--ease-out)}
+.chips button[aria-current=true]{background:#fff;color:#000}
+/* полки */
+.sec{margin-top:22px;scroll-margin-top:62px}
+.sh{display:flex;align-items:center;gap:12px;margin:0 12px 12px 20px}
+.sh .t{flex:1}
+.sh h3{margin:0;font:750 23px/1.1 var(--disp);letter-spacing:-.02em}
+.sh p{margin:4px 0 0;color:var(--tx2);font-size:14px}
+.more{flex:none;width:44px;height:44px;border-radius:50%;background:var(--s2);display:grid;place-items:center;transition:transform 160ms var(--ease-out),opacity 200ms}
+.more:active{transform:scale(.92)}
+.more:disabled{opacity:.3}
+.more svg{width:20px;height:20px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;scroll-behavior:smooth}
+.row::-webkit-scrollbar{display:none}
+.tile{flex:none;width:172px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column}
+.tile .im{position:relative;display:block;height:196px;border-radius:20px;overflow:hidden;background:var(--s1);transition:transform 220ms var(--ease-out)}
+.tile:active .im{transform:scale(.97)}
+.tile .im img{width:100%;height:100%;object-fit:cover}
+.tile b{display:block;margin-top:10px;font:700 17px/1.2 var(--disp)}
+.tile .s{display:block;margin-top:2px;color:var(--tx2);font-size:13px}
+.seg{display:flex;gap:3px;margin-top:8px}
+.seg i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.16);transition:background 400ms var(--ease-out)}
+.seg i.on{background:#fff}
+.pill{display:flex;align-items:center;justify-content:space-between;height:42px;margin-top:10px;padding:0 6px 0 14px;border-radius:21px;background:var(--s2);font:700 15px/1 var(--disp)}
+.pill em{font-style:normal;height:32px;padding:0 14px;border-radius:16px;background:#fff;color:#000;display:flex;align-items:center;font:700 14px/1 var(--disp)}
+.tile.w{width:252px}
+.tile.w .im{height:150px}
+.tile.w .im::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(0,0,0,.9) 0,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 70%)}
+.tile.w .im img{object-position:70% 50%}
+.tile.w .nom{position:absolute;left:14px;top:12px;z-index:2;font:800 30px/1 var(--disp);letter-spacing:-.03em}
+.tile.w .nom small{display:block;margin-top:4px;font:500 13px/1 var(--font);letter-spacing:0;color:rgba(255,255,255,.75)}
+/* пропуск в полке */
+.pass{flex:none;width:280px;scroll-snap-align:start;text-align:left;display:block;transition:transform 220ms var(--ease-out)}
+.pass:active{transform:scale(.98)}
+.pass .pi{display:block;padding:12px 4px 0}
+.pass .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pass .nm b{font:700 18px/1.2 var(--disp)}
+.pass .nm span{color:var(--tx2);font:600 14px/1 var(--font)}
+.pass .hint{display:block;margin-top:4px;color:var(--tx2);font-size:13px}
+.pass.full .hint{color:var(--tx)}
+/* как это работает */
+.how{margin:28px 16px 0;border-radius:24px;overflow:hidden;background:var(--s1);scroll-margin-top:62px}
+.how .im{position:relative;height:150px}
+.how .im img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.how .im::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(to bottom,rgba(15,15,17,0),var(--s1))}
+.how h3{position:relative;margin:-34px 18px 0;font:750 23px/1.1 var(--disp);letter-spacing:-.02em;z-index:1}
+.how ol{list-style:none;margin:14px 0 0;padding:0 18px 6px;counter-reset:s}
+.how li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;counter-increment:s}
+.how li:first-child{border-top:0}
+.how li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font:700 14px/1 var(--disp)}
+.how .g{margin:0 18px 18px;padding:14px 16px;border-radius:16px;background:var(--s2);font-size:14px;color:var(--tx2)}
+.how .g b{color:var(--tx);font-weight:600}
+/* экран карты: дополнения */
+.dt{background:transparent}
+.dt-art{transform-origin:0 0}
+.dt-title{font-family:var(--disp)}
+.dt-price .old{color:var(--tx3);font:600 20px/1 var(--disp);text-decoration:line-through;display:none}
+.dt-price.sale .old{display:inline}
+.dpass{margin-top:22px}
+.dpass .pass{width:100%;cursor:default}
+.dpass .pass:active{transform:none}
+.dpass .pass{padding:18px 18px 16px;border-radius:24px;background:var(--s1)}
+.dt-cta .spin{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(0,0,0,.2);border-top-color:#000;animation:sp 700ms linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:absolute;top:64px;left:50%;z-index:40;transform:translate(-50%,-12px);opacity:0;height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#000;display:flex;align-items:center;font:600 14px/1 var(--font);white-space:nowrap;pointer-events:none;transition:opacity 260ms var(--ease-out),transform 360ms var(--ease-out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<div class="app" id="app">
+<main class="home" id="home">
+  <section class="hero" id="hero" aria-label="Предложения недели"><div class="bars" id="bars"></div><div class="hs" id="hs"></div></section>
+  <nav class="chips" id="chips" aria-label="Разделы каталога"></nav>
+  <section class="sec" id="s-maps"><div class="sh"><div class="t"><h3>Карты</h3><p>Цена за один рейд с отрядом</p></div><button class="more" data-row="r-maps" aria-label="Листать карты"></button></div><div class="row" id="r-maps"></div></section>
+  <section class="sec" id="s-pass"><div class="sh"><div class="t"><h3>Пропуска</h3><p>5 рейдов на карте — скидка 15% на следующий</p></div><button class="more" data-row="r-pass" aria-label="Листать пропуска"></button></div><div class="row" id="r-pass"></div></section>
+  <section class="sec" id="s-sum"><div class="sh"><div class="t"><h3>На сумму</h3><p>Отряд собирает коэны на любых картах</p></div><button class="more" data-row="r-sum" aria-label="Листать номиналы"></button></div><div class="row" id="r-sum"></div></section>
+  <section class="how" id="s-how"><div class="im"><img src="img/raid.webp" alt=""></div><h3>Как это работает</h3>
+    <ol><li>Выбираешь карту и сколько рейдов нужно.</li><li>Деньги замораживаются. Аккаунт и пароль не нужны: играешь ты сам.</li><li>Отряд из трёх игроков идёт с тобой и выносит лут. Ты подтверждаешь — деньги уходят отряду.</li></ol>
+    <p class="g"><b>Гарантия.</b> Не вышло за оговорённые рейды — отряд доигрывает бесплатно. Всё сверх цели остаётся тебе.</p></section>
+  <p class="note">Сборка из вариантов 2, 6 и 10. Цены, кроме «Арсенал: Буря», и размер скидки — примеры для макета.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EO='cubic-bezier(.23,1,.32,1)',ED='cubic-bezier(.32,.72,0,1)';
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(n);
+const ic={x:'<path d="M6 6l12 12M18 6L6 18"/>',down:'<path d="M6 9l6 6 6-6"/>',back:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 4.5a3 3 0 010 6M18 14c1.6.6 2.6 2.4 3 5"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7.5a4 4 0 018 0V10"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',list:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const svg=(n,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
+const PASS_N=5,SALE=.15;
+const ITEMS={
+ storm:{kind:'event',name:'Арсенал: Буря',sub:'Событие. Вынос от 6 млн коэнов и весь лут с карты',price:2699,img:'img/armory.webp',goal:'Цель на рейд: от 6 млн коэнов и весь лут с карты',pass:0},
+ tv:{kind:'map',name:'Телецентр',sub:'Ценные комнаты и сейфы',price:1990,img:'img/tv.webp',goal:'Цель на рейд: от 3,5 млн коэнов и весь лут с карты',pass:4},
+ farm:{kind:'map',name:'Ферма',sub:'Спокойный фарм',price:990,img:'img/farm.webp',goal:'Цель на рейд: от 1,5 млн коэнов и весь лут с карты',pass:2},
+ north:{kind:'map',name:'Нортридж',sub:'Город, высокий риск',price:2290,img:'img/north.webp',goal:'Цель на рейд: от 4,5 млн коэнов и весь лут с карты',pass:1},
+ valley:{kind:'map',name:'Долина',sub:'Лут, ключи и кейсы',price:1490,img:'img/valley.webp',goal:'Цель на рейд: от 2,5 млн коэнов и весь лут с карты',pass:0},
+ armory:{kind:'map',name:'Арсенал',sub:'Самая богатая карта',price:4999,img:'img/armory.webp',goal:'Цель на рейд: от 10 млн коэнов и весь лут с карты',pass:0},
+ m5:{kind:'sum',name:'5 млн коэнов',sub:'Сопровождение на сумму',price:2490,img:'img/n5.webp',m:5},
+ m10:{kind:'sum',name:'10 млн коэнов',sub:'Сопровождение на сумму',price:4490,img:'img/n10.webp',m:10},
+ m50:{kind:'sum',name:'50 млн коэнов',sub:'Сопровождение на сумму',price:19990,img:'img/n50.webp',m:50},
+ m100:{kind:'sum',name:'100 млн коэнов',sub:'Сопровождение на сумму',price:37990,img:'img/n100.webp',m:100}
+};
+const $=id=>document.getElementById(id), app=$('app'), home=$('home');
+/* пропуск: геометрия трещин (карта 320×202) */
+const STYLE=new URLSearchParams(location.search).get('pass')==='mud'?'mud':'shards';
+const E={a:[[118,0],[110,22],[101,40],[96,58],[108,74],[124,92]],b:[[0,120],[34,112],[58,101],[82,104],[124,92]],c:[[124,92],[133,112],[142,126],[150,148]],d:[[150,148],[140,166],[144,184],[132,202]],e:[[214,0],[205,24],[200,46],[196,70],[212,92],[226,118]],f:[[226,118],[204,124],[178,140],[150,148]],g:[[320,96],[290,100],[262,112],[226,118]]};
+const Rv=a=>[...a].reverse();
+const SHARDS=[[[0,0],...E.a,...Rv(E.b)],[...E.b,...E.c,...E.d,[0,202]],[[118,0],...E.e,...E.f,...Rv(E.c),...Rv(E.a)],[[214,0],[320,0],...E.g,...Rv(E.e)],[[320,96],[320,202],...Rv(E.d),...Rv(E.f),...Rv(E.g)]];
+const ORDER=[0,3,1,4,2];   // центральный кусок ставится последним
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+let uid=0;
+const cardSVG=(img,name,f)=>{const u='k'+(++uid);
+ const face=`<g id="${u}f"><image href="${img}" width="320" height="202" preserveAspectRatio="xMidYMid slice"/><rect width="320" height="202" fill="url(#${u}d)"/>
+  <text x="18" y="31" font-family="Wix Madefor Display, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff" fill-opacity=".88">Пропуск</text><text x="302" y="31" text-anchor="end" font-family="Wix Madefor Display, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff" fill-opacity=".88">Kordon</text>
+  <text x="18" y="184" font-family="Wix Madefor Display, system-ui, sans-serif" font-size="27" font-weight="750" letter-spacing="-.4" fill="#fff">${name}</text><text x="302" y="161" text-anchor="end" font-family="Wix Madefor Display, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff" fill-opacity=".88">за 5 рейдов</text><text x="302" y="184" text-anchor="end" font-family="Wix Madefor Display, system-ui, sans-serif" font-size="24" font-weight="800" letter-spacing="-.4" fill="#fff">−15%</text></g>`;
+ let body='';
+ if(STYLE==='shards'){body=SHARDS.map((sh,i)=>{const cx=sh.reduce((a,p)=>a+p[0],0)/sh.length,cy=sh.reduce((a,p)=>a+p[1],0)/sh.length,dx=cx-160,dy=cy-101,l=Math.hypot(dx,dy)||1;
+   return `<g class="sh${ORDER.indexOf(i)<f?' on':''}" data-i="${i}"><g class="ghost" clip-path="url(#${u}p${i})"><image href="${img.replace('.webp','-g.webp')}" width="320" height="202" preserveAspectRatio="xMidYMid slice"/></g><polygon class="sock" points="${pts(sh)}"/><g class="pc" style="transform-origin:${cx.toFixed(0)}px ${cy.toFixed(0)}px;--dx:${(dx/l*30).toFixed(0)}px;--dy:${(dy/l*30+12).toFixed(0)}px;--r:${i%2?7:-7}deg"><use href="#${u}f" clip-path="url(#${u}p${i})"/><polygon class="crack" points="${pts(sh)}"/></g></g>`}).join('')}
+ else body=`<use href="#${u}f"/><image class="mud" href="img/mud.webp" width="320" height="202" preserveAspectRatio="none" mask="url(#${u}m)"/>`;
+ const WO=[2,0,4,1,3],nx=.573,ny=-.819,tx=.819,ty=.573;
+ const wipes=WO.map((k,i)=>{const d=-130+k*69.5,cx=160+nx*(d-9),cy=101+ny*(d-9),w=i%2?12:-12,P=(s,o)=>`${(cx+tx*s+nx*o).toFixed(0)} ${(cy+ty*s+ny*o).toFixed(0)}`;return `<path class="wp${i<f?' on':''}" pathLength="1" d="M${P(i%2?260:-260,0)} C${P(i%2?90:-90,w)} ${P(i%2?-90:90,-w)} ${P(i%2?-260:260,0)}"/>`}).join('');
+ return `<svg class="card ${STYLE}${f>=5?' full':''}" viewBox="0 0 320 202" role="img" aria-label="Пропуск ${name}: ${f} из 5"><defs>
+  <clipPath id="${u}c"><rect width="320" height="202" rx="18"/></clipPath>
+  <mask id="${u}h"><rect width="320" height="202" rx="18" fill="#fff"/><rect x="136" y="11" width="48" height="9" rx="4.5" fill="#000"/></mask>
+  <linearGradient id="${u}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".82"/></linearGradient>
+  <linearGradient id="${u}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${u}l" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    ${SHARDS.map((sh,i)=>`<clipPath id="${u}p${i}"><polygon points="${pts(sh)}"/></clipPath>`).join('')}
+  <mask id="${u}m"><rect width="320" height="202" fill="#fff"/>${wipes}</mask>
+  ${face.replace(`<g id="${u}f">`,`<g id="${u}f" clip-path="url(#${u}c)">`)}</defs>
+ <g mask="url(#${u}h)">${body}<rect width="320" height="202" rx="18" fill="url(#${u}s)"/><g clip-path="url(#${u}c)"><rect class="gl" x="-40" y="0" width="400" height="202" fill="url(#${u}l)"/></g><rect class="edge" x=".5" y=".5" width="319" height="201" rx="17.5"/></g></svg>`};
+const setCard=(svgEl,f)=>{if(!svgEl)return;if(STYLE==='shards')svgEl.querySelectorAll('.sh').forEach(g=>g.classList.toggle('on',ORDER.indexOf(+g.dataset.i)<f));else svgEl.querySelectorAll('.wp').forEach((w,i)=>w.classList.toggle('on',i<f));
+ const was=svgEl.classList.contains('full');svgEl.classList.toggle('full',f>=5);if(f>=5&&!was){svgEl.classList.remove('shine');void svgEl.getBoundingClientRect();svgEl.classList.add('shine')}};
+const seg=f=>`<span class="seg" aria-hidden="true">${Array.from({length:PASS_N},(_,i)=>`<i class="${i<f?'on':''}"></i>`).join('')}</span>`;
+const hint=f=>f>=PASS_N?'Скидка 15% открыта на следующий рейд':f===0?'Пропуск пуст — первый рейд начнёт его':`Ещё ${PASS_N-f} ${PASS_N-f===1?'рейд':'рейда'} до скидки 15%`;
+const passCard=(id,big)=>{const it=ITEMS[id],f=Math.min(it.pass,PASS_N);return `<${big?'div':'button'} class="pass${f>=PASS_N?' full':''}" ${big?'':`data-open="${id}" data-src="svg"`} data-pass="${id}">${cardSVG(it.img,it.kind==='event'?'Буря':it.name,f)}<span class="pi"><span class="nm"><b>${it.kind==='event'?'Буря':it.name}</b><span class="num">${f} из ${PASS_N}</span></span><span class="hint">${hint(f)}</span>${seg(f)}</span></${big?'div':'button'}>`};
+
+/* интерфейс Telegram и вкладки */
+app.insertAdjacentHTML('afterbegin',`<div class="tg" aria-hidden="true">${svg('x')}<span class="t">Kordon</span>${svg('down')}<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></div>`);
+app.insertAdjacentHTML('beforeend',`<nav class="tabs" aria-label="Разделы"><button aria-current="page">${svg('home',1.8)}Главная</button><button>${svg('grid',1.8)}Каталог</button><button>${svg('list',1.8)}Заказы</button><button>${svg('user',1.8)}Профиль</button></nav>`);
+
+/* афиша */
+const SL=[
+ {id:'storm',h:'Арсенал: Буря',p:'Событие. Вынос от 6 млн коэнов и весь лут с карты',cta:`Купить · ${fmt(2699)} ₽`},
+ {id:'pass',h:'Пропуска',p:'Пять рейдов на одной карте — и скидка 15% на следующий. Пропуск не сгорает.',cta:'Смотреть пропуска'},
+ {id:'m100',h:'100 млн коэнов',p:'Отряд собирает сумму на любых картах, ты забираешь всё',cta:`Купить · ${fmt(37990)} ₽`}
+];
+$('hs').innerHTML=SL.map((s,i)=>`<div class="slide${i?'':' on'}${s.id==='pass'?' dim':''}" data-k="${i}">${s.id==='pass'?`<span class="im"><img src="img/tv.webp" alt=""></span><div class="hcard">${cardSVG('img/tv.webp','Телецентр',0)}</div>`:`<span class="im"><img src="${ITEMS[s.id].img}" alt=""></span>`}<div class="tx"><h2>${s.h}</h2><p>${s.p}</p>${s.id==='pass'?'<button class="buy" data-go="s-pass">'+s.cta+'</button>':`<button class="buy num" data-open="${s.id}" data-src=".slide.on .im">${s.cta}</button>`}</div></div>`).join('');
+$('bars').innerHTML=SL.map(()=>'<i></i>').join('');
+const hs=$('hs'),hero=$('hero'),bars=[...$('bars').children];let hk=-1;
+const fillHeroPass=()=>{const c=hs.querySelector('.hcard svg');setCard(c,0);for(let k=1;k<=4;k++)setTimeout(()=>setCard(c,k),reduce?0:300+k*420)};
+const setHero=k=>{if(k===hk)return;hk=k;[...hs.children].forEach((s,i)=>s.classList.toggle('on',i===k));
+ bars.forEach((b,i)=>{b.classList.remove('run');b.classList.toggle('done',i<k);if(i===k){void b.offsetWidth;if(!reduce)b.classList.add('run');else b.classList.add('done')}});
+ if(SL[k].id==='pass')fillHeroPass()};
+bars.forEach((b,i)=>b.addEventListener('animationend',()=>{if(i===hk)hs.scrollTo({left:((hk+1)%SL.length)*hs.clientWidth,behavior:'smooth'})}));
+hs.addEventListener('scroll',()=>setHero(Math.round(hs.scrollLeft/hs.clientWidth)),{passive:true});
+hero.addEventListener('pointerdown',()=>hero.classList.add('hold'));['pointerup','pointercancel','pointerleave'].forEach(e=>hero.addEventListener(e,()=>hero.classList.remove('hold')));
+setHero(0);
+
+/* разделы */
+const CH=[['s-maps','Карты'],['s-pass','Пропуска'],['s-sum','На сумму'],['s-how','Как это работает']];
+$('chips').innerHTML=CH.map(([id,t],i)=>`<button data-go="${id}" aria-current="${!i}">${t}</button>`).join('');
+const chipBtns=[...$('chips').children];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){chipBtns.forEach(b=>b.setAttribute('aria-current',b.dataset.go===e.target.id))}})},{root:home,rootMargin:'-120px 0px -60% 0px'});
+CH.forEach(([id])=>io.observe($(id)));
+
+/* полки */
+const renderShelves=()=>{
+ $('r-maps').innerHTML=['tv','farm','north','valley','armory'].map(id=>{const it=ITEMS[id];return `<button class="tile" data-open="${id}" data-src=".im"><span class="im"><img src="${it.img}" alt=""></span><b>${it.name}</b><span class="s">${it.sub}</span>${seg(it.pass)}<span class="pill"><span class="num">${fmt(it.price)} ₽</span><em>Купить</em></span></button>`}).join('');
+ $('r-pass').innerHTML=['tv','farm','north','storm','valley'].map(id=>passCard(id)).join('');
+ $('r-sum').innerHTML=['m5','m10','m50','m100'].map(id=>{const it=ITEMS[id];return `<button class="tile w" data-open="${id}" data-src=".im"><span class="im"><span class="nom">${it.m} млн<small>коэнов</small></span><img src="${it.img}" alt=""></span><span class="pill"><span class="num">${fmt(it.price)} ₽</span><em>Купить</em></span></button>`}).join('');
+};
+renderShelves();
+document.querySelectorAll('.more').forEach(b=>{b.innerHTML=svg('next',2.2);const r=$(b.dataset.row);const upd=()=>b.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;r.addEventListener('scroll',upd,{passive:true});upd();b.onclick=()=>r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'})});
+
+/* экран карты */
+app.insertAdjacentHTML('beforeend',`<section class="dt" id="dt" role="dialog" aria-modal="true" aria-labelledby="dtt"><div class="dt-scroll" id="dsc"><div class="dt-art" id="dart"><img alt="" id="dti"></div>
+<div class="dt-body"><h2 class="dt-title" id="dtt"></h2><p class="dt-sub" id="dts"></p>
+<div class="dt-price" id="dpr"><span class="big num" id="dtp"></span><span class="old num" id="dto"></span><small id="dtu">за рейд</small></div>
+<div class="dpass" id="dpass"></div>
+<ul class="dt-facts" id="dfacts"></ul>
+<div class="dt-row" id="drow"><span>Рейдов</span><div class="step"><button id="dm" aria-label="Меньше">${svg('minus')}</button><div class="v num" id="dv" aria-live="polite"><span>1</span></div><button id="dpl" aria-label="Больше">${svg('plus')}</button></div></div>
+<p class="dt-note">Демо: кнопка покупки показывает, как заполняется пропуск. Заказ не создаётся.</p></div></div>
+<button class="dt-back" id="dtb" aria-label="Назад">${svg('back',2.2)}</button><div class="dt-bar"><button class="dt-cta" id="dtc"></button></div></section>`);
+const dt=$('dt'),art=$('dart');let cur,curId,n=1,srcEl=null,dtOpen=false,busy=false;
+const unit=()=>cur.kind==='sum'?'за заказ':'за рейд';
+const saleOn=()=>cur.kind!=='sum'&&cur.pass>=PASS_N;
+const total=()=>{const p=cur.price*n;return saleOn()?Math.round(p-cur.price*SALE):p};
+const tick=(el,to,ms=380)=>{if(reduce){el.textContent=fmt(to)+' ₽';el.dataset.v=to;return}const from=+(el.dataset.v||to),t0=performance.now();el.dataset.v=to;const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,4);el.textContent=fmt(Math.round(from+(to-from)*e))+' ₽';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const setPrice=()=>{tick($('dtp'),total());$('dto').textContent=fmt(cur.price*n)+' ₽';$('dpr').classList.toggle('sale',saleOn());$('dtc').textContent=`Купить за ${fmt(total())} ₽`};
+const setN=(v,dir)=>{n=Math.max(1,Math.min(5,v));const box=$('dv'),old=box.firstElementChild,nu=document.createElement('span');nu.textContent=n;box.appendChild(nu);
+ if(!reduce&&old){old.animate([{transform:'none',opacity:1},{transform:`translateY(${dir>0?-70:70}%)`,opacity:0}],{duration:220,easing:EO,fill:'forwards'}).onfinish=()=>old.remove();nu.animate([{transform:`translateY(${dir>0?70:-70}%)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:EO})}else if(old)old.remove();
+ $('dm').disabled=n<=1;$('dpl').disabled=n>=5;setPrice()};
+$('dm').onclick=()=>setN(n-1,-1);$('dpl').onclick=()=>setN(n+1,1);
+const facts=()=>cur.kind==='sum'
+ ?[['target',`Отряд собирает ${cur.m} млн коэнов за несколько рейдов на любых картах`],['lock','Деньги заморожены, пока ты не подтвердишь сумму. Аккаунт и пароль не нужны.'],['shield','Не вышло за оговорённые рейды — отряд доигрывает бесплатно']]
+ :[['target',cur.goal],['team','Отряд из 3 опытных игроков идёт с тобой. Ты ждёшь в безопасной точке.'],['lock','Деньги заморожены, пока ты не подтвердишь вынос. Аккаунт и пароль не нужны.']];
+const fill=()=>{$('dpass').innerHTML=cur.kind==='sum'?'':passCard(curId,true);
+ $('dfacts').innerHTML=facts().map(([i,t])=>`<li>${svg(i,1.8)}<span>${t}</span></li>`).join('');
+ $('drow').style.display=cur.kind==='sum'?'none':'';$('dtu').textContent=unit()};
+/* полёт картинки из плитки в шапку */
+const geo=()=>{const d=dt.getBoundingClientRect(),s=srcEl.getBoundingClientRect(),W=art.offsetWidth,H=art.offsetHeight;
+ const sx=s.left-d.left,sy=s.top-d.top,sc=Math.max(s.width/W,s.height/H),iw=(W-s.width/sc)/2,ih=(H-s.height/sc)/2,rad=parseFloat(getComputedStyle(srcEl).borderTopLeftRadius)||20;
+ return{from:{transform:`translate(${sx-iw*sc}px,${sy-ih*sc}px) scale(${sc})`,clipPath:`inset(${ih}px ${iw}px ${ih}px ${iw}px round ${rad/sc}px)`},to:{transform:'translate(0,0) scale(1)',clipPath:`inset(0px 0px 0px 0px round 0px)`}}};
+const parts=()=>[dt.querySelector('.dt-body'),dt.querySelector('.dt-bar'),$('dtb')];
+const open=(id,el)=>{if(dtOpen||busy)return;curId=id;cur=ITEMS[id];n=1;srcEl=el;
+ $('dti').src=cur.img;$('dtt').textContent=cur.name;$('dts').textContent=cur.sub;$('dv').innerHTML='<span>1</span>';$('dm').disabled=true;$('dpl').disabled=false;
+ $('dtp').dataset.v=total();$('dtp').textContent=fmt(total())+' ₽';fill();setPrice();$('dsc').scrollTop=0;
+ dt.classList.add('on');dtOpen=true;hero.classList.add('paused');if(reduce){dt.style.background='#000';return}
+ const g=geo();srcEl.style.visibility='hidden';
+ dt.animate([{background:'rgba(0,0,0,0)'},{background:'rgba(0,0,0,1)'}],{duration:420,easing:EO,fill:'forwards'});
+ art.animate([g.from,g.to],{duration:620,easing:ED,fill:'forwards'});
+ parts().forEach((p,i)=>p.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:460,delay:200+i*50,easing:EO,fill:'both'}));
+ setTimeout(()=>$('dtb').focus({preventScroll:true}),620)};
+const close=()=>{if(!dtOpen||busy)return;const done=()=>{dt.classList.remove('on');dt.getAnimations({subtree:true}).forEach(a=>a.cancel());dt.style.background='';if(srcEl)srcEl.style.visibility='';dtOpen=false;hero.classList.remove('paused');renderShelves();};
+ if(reduce)return done();const sc=$('dsc');
+ const go=()=>{const g=geo();dt.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  parts().forEach(p=>p.animate([{opacity:1},{opacity:0}],{duration:140,easing:EO,fill:'forwards'}));
+  dt.animate([{background:'rgba(0,0,0,1)'},{background:'rgba(0,0,0,0)'}],{duration:380,easing:EO,fill:'forwards'});
+  art.animate([g.to,g.from],{duration:480,easing:ED,fill:'forwards'}).onfinish=done};
+ if(sc.scrollTop>4){sc.scrollTo({top:0,behavior:'smooth'});setTimeout(go,260)}else go()};
+$('dtb').onclick=close;
+/* покупка (демо): заполняем пропуск */
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+$('dtc').onclick=()=>{if(busy)return;busy=true;const b=$('dtc');b.innerHTML='<span class="spin"></span>';
+ setTimeout(()=>{busy=false;toast('Демо: заказ не создан');
+  if(cur.kind==='sum'){setPrice();return}
+  const usedSale=saleOn();const before=Math.min(cur.pass,PASS_N);cur.pass=usedSale?Math.min(n-1,PASS_N):Math.min(before+n,PASS_N);
+  const blk=$('dpass');$('dsc').scrollTo({top:Math.max(0,blk.offsetTop-140),behavior:reduce?'auto':'smooth'});
+  if(usedSale){blk.innerHTML=passCard(curId,true);setPrice();return}
+  const cs=blk.querySelector('svg.card'),sg=blk.querySelectorAll('.seg i');
+  for(let i=before;i<cur.pass;i++)setTimeout(()=>{setCard(cs,i+1);sg[i].classList.add('on');blk.querySelector('.nm span').textContent=`${i+1} из ${PASS_N}`;
+   if(i===cur.pass-1){blk.querySelector('.hint').textContent=hint(cur.pass);if(cur.pass>=PASS_N){blk.querySelector('.pass').classList.add('full');setPrice()}}},reduce?0:450+(i-before)*600);
+  if(cur.pass<PASS_N||before>=PASS_N)setPrice()},reduce?0:900)};
+
+/* делегирование */
+app.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o&&!o.closest('.dt')){const s=o.dataset.src?(o.querySelector(o.dataset.src)||document.querySelector(o.dataset.src)):o;open(o.dataset.open,s||o);return}
+ const g=e.target.closest('[data-go]');if(g){home.scrollTo({top:$(g.dataset.go).offsetTop-56,behavior:reduce?'auto':'smooth'})}});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+</body></html>

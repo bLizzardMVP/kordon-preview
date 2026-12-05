@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kordon — макеты Mini App</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s1:#0F0F11;--s2:#18181B;--s3:#232327;--line:rgba(255,255,255,.09);--tx:#F5F5F7;--tx2:#A1A1A6;--tx3:#8E8E93;--eo:cubic-bezier(.23,1,.32,1);--ed:cubic-bezier(.32,.72,0,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ui{display:flex;flex-direction:column;height:100dvh;height:100vh}
+@supports(height:100dvh){.ui{height:100dvh}}
+/* шапка */
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px 6px 18px}
+.hd .t{flex:1}
+.hd .t small{display:block;color:var(--tx3);font-size:13px}
+.hd .t b{display:block;font:650 20px/1.15 'Geist',sans-serif;letter-spacing:-.02em}
+.nb{width:44px;height:44px;border-radius:50%;background:var(--s2);display:grid;place-items:center;transition:transform 160ms var(--eo),opacity 200ms}
+.nb:active{transform:scale(.92)}
+.nb:disabled{opacity:.3}
+.nb svg{width:20px;height:20px}
+.chips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;padding:0 14px;border-radius:22px;background:var(--s1);color:var(--tx2);display:flex;align-items:center;gap:8px;font-weight:500;transition:background 240ms var(--eo),color 240ms var(--eo)}
+.chip i{font-style:normal;color:var(--tx3);font-variant-numeric:tabular-nums}
+.chip[aria-current=true]{background:#fff;color:#000}
+.chip[aria-current=true] i{color:#000}
+/* телефон */
+.stage{flex:1;position:relative;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.phone{position:relative;width:100%;height:100%;background:#000;overflow:hidden}
+.phone iframe{display:block;width:100%;height:100%;border:0;background:#000;transition:opacity 260ms var(--eo)}
+.phone iframe.out{opacity:0}
+/* состав */
+.bar{flex:none;display:flex;align-items:center;gap:12px;margin:8px 12px 12px;padding:0 8px 0 16px;height:56px;border-radius:18px;background:var(--s1);text-align:left;width:calc(100% - 24px);box-shadow:inset 0 0 0 1px var(--line)}
+.bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx2)}
+.bar span b{color:var(--tx);font-weight:600}
+.bar em{font-style:normal;height:40px;padding:0 14px;border-radius:12px;background:var(--s3);display:flex;align-items:center;font-weight:600}
+.sh{position:fixed;inset:0;z-index:50;visibility:hidden}
+.sh.on{visibility:visible}
+.sh .sc{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity 400ms var(--eo)}
+.sh.on .sc{opacity:1}
+.sh .pn{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;background:var(--s1);border-radius:26px 26px 0 0;padding:10px 20px 28px;transform:translateY(100%);transition:transform 500ms var(--ed)}
+.sh.on .pn{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--s3);margin:0 auto 14px}
+.info h2{margin:0;font:650 26px/1.1 'Geist',sans-serif;letter-spacing:-.02em}
+.info .ref{margin:4px 0 0;color:var(--tx2)}
+.info dl{margin:18px 0 0;display:grid;gap:2px;border-radius:18px;overflow:hidden}
+.info dl div{background:var(--s2);padding:12px 14px}
+.info dt{color:var(--tx3);font-size:13px}
+.info dd{margin:2px 0 0;font-size:15px}
+.how{margin:18px 0 0;color:var(--tx2);font-size:14px;max-width:46ch}
+.how b{color:var(--tx);font-weight:600}
+.side{display:none}
+/* компьютер */
+@media (min-width:900px){
+  .ui{display:grid;grid-template-columns:minmax(340px,420px) 1fr;height:100vh}
+  .hd,.chips,.bar,.sh{display:none}
+  .side{display:flex;flex-direction:column;height:100vh;overflow:auto;padding:32px 20px 32px 32px;border-right:1px solid var(--line);scrollbar-width:thin}
+  .side h1{margin:0;font:650 28px/1.1 'Geist',sans-serif;letter-spacing:-.025em}
+  .side>p{margin:10px 0 18px;color:var(--tx2);max-width:44ch}
+  .it{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:16px;transition:background 240ms var(--eo)}
+  .it:hover{background:var(--s1)}
+  .it[aria-current=true]{background:var(--s2)}
+  .it .n{display:flex;gap:10px;align-items:baseline;font:600 17px/1.2 'Geist',sans-serif}
+  .it .n i{font-style:normal;color:var(--tx3);font-variant-numeric:tabular-nums;width:20px}
+  .it .c{display:block;margin:4px 0 0 30px;color:var(--tx2);font-size:14px}
+  .it .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows 400ms var(--ed)}
+  .it[aria-current=true] .more{grid-template-rows:1fr}
+  .it .more>div{overflow:hidden;margin-left:30px}
+  .it .more dl{margin:10px 0 2px;display:grid;gap:6px}
+  .it .more dt{color:var(--tx3);font-size:12px}
+  .it .more dd{margin:0;font-size:14px}
+  .stage{align-items:center;padding:24px}
+  .phone{flex:none;width:390px;height:844px;border-radius:44px;box-shadow:0 0 0 10px #141416,0 0 0 11px #26262a,0 40px 120px rgba(0,0,0,.7);transform-origin:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+</style></head><body>
+<div class="ui">
+  <aside class="side" id="side"><h1>Kordon: макеты</h1>
+    <p>Первым — сводный вариант из 2, 6 и 10 с пропуском-осколками. Ниже исходные 10 вариантов. Нажми на карту внутри телефона, и она откроется с переходом; в сводном варианте нажми «Купить» и посмотри, как заполняется пропуск.</p>
+    <div id="list"></div></aside>
+  <header class="hd"><div class="t"><small id="cnt">Вариант 1 из 10</small><b id="nm">Сегодня</b></div>
+    <button class="nb" id="pv" aria-label="Предыдущий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nb" id="nx" aria-label="Следующий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></header>
+  <nav class="chips" id="chips" aria-label="Варианты"></nav>
+  <div class="stage" id="stage"><div class="phone" id="phone"><iframe id="fr" title="Пример дизайна" src="s1.html"></iframe></div></div>
+  <button class="bar" id="bar"><span id="bt"></span><em>Состав</em></button>
+</div>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-label="Из чего собран вариант"><div class="sc" id="sc"></div><div class="pn"><div class="grab"></div><div class="info" id="info"></div>
+  <p class="how">Нажми на карту внутри примера, и она откроется с переходом. Можно выбрать один вариант или собрать свой: <b>композицию</b> из одного, <b>шрифт</b> из другого, <b>переход</b> из третьего.</p></div></div>
+<script>
+const EX=[
+ {f:'catalog-variants.html',n:'Каталог: 4 варианта',ref:'Вкладка «Каталог»',comp:'1 витрина разделами, 2 сравнение с сортировкой, 3 подбор за 3 вопроса, 4 своя сумма «чем вывезти»',font:'Wix Madefor Display и Wix Madefor Text',move:'Вкладки прилипают, строки переставляются, ползунок меняет транспорт',extra:'Можно совмещать: основа 1 или 2, сверху 3, в «На сумму» — 4'},
+ {f:'orders-variants.html',n:'Заказы: 3 варианта',ref:'Вкладка «Заказы» и всё вокруг заказа',comp:'1 маршрут, 2 посадочный на рейд, 3 лента; блоки: вкладка целиком, пусто, выбор времени, спор, чек и оценка, подарок',font:'Wix Madefor Display и Wix Madefor Text',move:'Переключатель шагов сверху, вынос подтверждается удержанием',extra:'Янтарный = нужно действие пользователя'},
+ {f:'maps-variants.html',n:'Карты: 6 вариантов',ref:'Как показать карту целиком, 16:9',comp:'1 широкая карусель, 2 карусель с перспективой, 3 выбор карты (витрина и миниатюры), 4 гармошка, 5 лента, 6 колода',font:'Wix Madefor Display и Wix Madefor Text',move:'Всё живое: листай, нажимай, смахивай',extra:'Нужно выбрать номер, он заменит квадратные плитки на главной'},
+ {f:'s2.html',n:'Зима · Kordon',ref:'Сборка в новогоднем оформлении',comp:'Вкладка «Заказы»: посадочный на рейд + лента рейда, выбор времени, спор, чек и оценка; покупка создаёт заказ. Вкладка «Каталог»: событие, карты, на сумму, подарки. Главная: событие каруселью: Буря и Буря 2+1; карты плитками 16:9; на сумму одной сценой, больше 100 млн через связиста; выбор отряда в окне заказа; промокод под льдом в профиле',font:'Wix Madefor Display и Wix Madefor Text',move:'Подарок: сигнальная ракета. В 00:00 1 января друг запускает её, ракета взлетает и разрывается салютом, в небе проступает «Рейд на … — твой»',extra:'«Рейд в подарок»: выбрать карту, когда открыть, текст открытки, друга в Telegram. Кнопка подарка есть и на экране карты'},
+ {f:'s1.html',n:'Сборка',ref:'Из вариантов 2, 6 и 10',comp:'Афиша с тремя акциями сверху, под ней полки: карты, пропуска, на сумму',font:'Wix Madefor Display и Wix Madefor Text',move:'Картинка перелетает из плитки в шапку экрана карты',extra:'Пропуск — пластиковая карта, расколотая на 5 кусков. Каждый рейд возвращает кусок, целая карта даёт скидку 15%'},
+ {n:'Сегодня',ref:'Как App Store «Сегодня»',comp:'Лента крупных карточек-обложек, событие недели первым',font:'Google Sans',move:'Карточка раскрывается в экран карты',extra:'Стеклянная панель вкладок, бегущий баланс'},
+ {n:'Полки',ref:'Как Apple Music',comp:'Главная карта сверху, ниже горизонтальные полки',font:'Wix Madefor Display',move:'Обложка перелетает в шапку экрана',extra:'Полка «на сумму»: 3, 6 и 10 млн коэнов'},
+ {n:'Кошелёк',ref:'Как Telegram Wallet и Revolut',comp:'Баланс крупно, круглые действия, список карт',font:'Onest',move:'Круглая миниатюра перелетает в шапку',extra:'Быстрые действия: пополнить, заказать, повторить'},
+ {n:'Кино',ref:'Как сторис и трейлеры',comp:'Одна большая сцена, карты листаются вбок',font:'Geologica',move:'Шторка поднимается, кадр проявляется',extra:'Медленный наезд камеры, цена пересчитывается при листании'},
+ {n:'Фрагмент',ref:'Как Fragment',comp:'Строгая таблица с тонкими линиями',font:'Geist',move:'Экран въезжает справа, каталог уходит в глубину',extra:'Переключатель с бегунком, цель в каждой строке'},
+ {n:'Пропуска',ref:'Как Apple Wallet',comp:'Стопка пропусков на карты',font:'Golos Text',move:'Остальные пропуска уходят вниз, выбранный раскрывается',extra:'Цель и отряд прямо на пропуске'},
+ {n:'Панорама',ref:'Своя графика',comp:'Кадры склеены в одну ленту с линией маршрута',font:'Sofia Sans',move:'Экран раскрывается кругом от точки касания',extra:'Маршрут с точками карт как фирменный знак'},
+ {n:'Названия',ref:'Как титры в Apple Music',comp:'Огромные названия карт, фон меняется при прокрутке',font:'Roboto Flex',move:'Шторка поднимается, кадр проявляется',extra:'Типографика вместо карточек'},
+ {n:'Графика',ref:'Своя графика',comp:'Чёрно-белые кадры с линиями рельефа и маршрутом выноса',font:'Commissioner',move:'Карточка раскрывается, кадр окрашивается',extra:'Рисунок рельефа свой у каждой карты'},
+ {n:'Афиша',ref:'Как Apple TV',comp:'Большая афиша сама меняет карту, ниже полка',font:'Ubuntu Sans',move:'Карточка раскрывается в экран карты',extra:'Медленный наезд, точки-индикаторы'}
+];
+const $=id=>document.getElementById(id);
+const NF=EX.filter(e=>e.f).length;const vn=i=>i-NF+1;
+const dl=e=>`<dl><div><dt>Композиция</dt><dd>${e.comp}</dd></div><div><dt>Шрифт</dt><dd>${e.font}</dd></div><div><dt>Переход</dt><dd>${e.move}</dd></div><div><dt>Детали</dt><dd>${e.extra}</dd></div></dl>`;
+$('chips').innerHTML=EX.map((e,i)=>`<button class="chip" data-i="${i}">${e.f?'':`<i>${vn(i)}</i>`}${e.n}</button>`).join('');
+$('list').innerHTML=EX.map((e,i)=>`<button class="it" data-i="${i}"><span class="n"><i>${e.f?'★':vn(i)}</i>${e.n}</span><span class="c">${e.ref}</span><span class="more"><div>${dl(e)}</div></span></button>`).join('');
+let cur=-1;
+const go=(i,push)=>{i=Math.max(0,Math.min(EX.length-1,i));if(i===cur)return;const first=cur<0;cur=i;const e=EX[i];
+ $('cnt').textContent=e.f?'Сводный вариант':`Вариант ${vn(i)} из ${EX.length-NF}`;$('nm').textContent=e.n;$('pv').disabled=i===0;$('nx').disabled=i===EX.length-1;
+ $('bt').innerHTML=`<b>${e.font}</b> · ${e.move.toLowerCase()}`;
+ $('info').innerHTML=`<h2>${e.f?'':vn(i)+'. '}${e.n}</h2><p class="ref">${e.ref}</p>${dl(e)}`;
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+ const c=document.querySelector(`.chip[data-i="${i}"]`);c.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});
+ if(!first){const f=$('fr');f.classList.add('out');setTimeout(()=>{f.src=src(i)},200)}
+ if(push)history.replaceState(null,'',`#${i}`)};
+function src(i){return EX[i].f?EX[i].f:`v${vn(i)}.html`}
+$('fr').addEventListener('load',()=>$('fr').classList.remove('out'));
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b)go(+b.dataset.i,1)});
+$('pv').onclick=()=>go(cur-1,1);$('nx').onclick=()=>go(cur+1,1);
+addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')go(cur+1,1);if(ev.key==='ArrowLeft')go(cur-1,1);if(ev.key==='Escape')shut()});
+const sh=$('sh');let last;
+$('bar').onclick=()=>{last=document.activeElement;sh.classList.add('on');sh.querySelector('.pn').setAttribute('tabindex','-1');setTimeout(()=>sh.querySelector('.pn').focus(),60)};
+const shut=()=>{if(!sh.classList.contains('on'))return;sh.classList.remove('on');last&&last.focus()};$('sc').onclick=shut;
+const fit=()=>{const p=$('phone');if(innerWidth<900){p.style.transform='';return}const s=Math.min(1,(innerHeight-60)/844,(innerWidth-460)/430);p.style.transform=`scale(${s})`};
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));const start=h>=0&&h<EX.length?h:0;go(start);$('fr').src=src(start);
+</script>
+</body></html>

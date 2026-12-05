@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заказы: 3 варианта и всё вокруг заказа</title>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500..800&family=Wix+Madefor+Text:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s1:#0F0F11;--s2:#18181B;--s3:#232327;--line:rgba(255,255,255,.09);--tx:#F5F5F7;--tx2:#A1A1A6;--tx3:#8E8E93;--amb:#FFD98F;
+ --font:'Wix Madefor Text',system-ui,sans-serif;--disp:'Wix Madefor Display',system-ui,sans-serif;
+ --eo:cubic-bezier(.23,1,.32,1);--ed:cubic-bezier(.32,.72,0,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--tx);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
+button:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:480px;margin:0 auto;padding-bottom:80px}
+.top{padding:28px 20px 6px}
+.top h1{margin:0;font:750 28px/1.1 var(--disp);letter-spacing:-.02em}
+.top p{margin:8px 0 0;color:var(--tx2);font-size:15px}
+.top ul{margin:10px 0 0;padding-left:20px;color:var(--tx2);font-size:14px}
+.top li+li{margin-top:4px}
+.top b{color:var(--tx);font-weight:600}
+.amb{color:var(--amb)}
+/* переключатель состояний */
+.sw{position:sticky;top:0;z-index:30;padding:10px 0 12px;background:linear-gradient(#000 75%,rgba(0,0,0,0))}
+.sw small{display:block;padding:0 20px 6px;color:var(--tx3);font-size:12.5px}
+.swr{display:flex;gap:6px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.swr::-webkit-scrollbar{display:none}
+.swr button{flex:none;height:34px;padding:0 13px;border-radius:17px;background:var(--s2);color:var(--tx2);font:600 13.5px/1 var(--font);transition:background 220ms var(--eo),color 220ms var(--eo)}
+.swr button[aria-pressed=true]{background:#fff;color:#000}
+.swr .play{display:flex;align-items:center;gap:6px;background:var(--s3);color:var(--tx)}
+.swr .play svg{width:14px;height:14px}
+.v{margin:34px 0 0}
+.vh{display:flex;gap:12px;align-items:flex-start;padding:0 20px}
+.no{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:800 15px/1 var(--disp)}
+.vh h2{margin:2px 0 0;font:750 20px/1.2 var(--disp);letter-spacing:-.01em}
+.vh p{margin:4px 0 0;color:var(--tx2);font-size:14px;line-height:1.4}
+.ph{margin:14px 10px 0;padding:16px 0 20px;border-radius:28px;background:#000;box-shadow:inset 0 0 0 1px var(--line);overflow:clip}
+.pt{padding:4px 18px 12px}
+.pt h2{margin:0;font:750 30px/1.05 var(--disp);letter-spacing:-.025em}
+.lbl{display:block;padding:0 18px 8px;color:var(--tx3);font:600 12.5px/1 var(--font);letter-spacing:.04em;text-transform:uppercase}
+.im{display:block;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--s1)}
+.im img{width:100%;height:100%;object-fit:cover}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:16px;background:#fff;color:#000;font:700 16px/1 var(--disp);transition:transform 160ms var(--eo)}
+.cta:active{transform:scale(.97)}
+.cta svg{width:20px;height:20px}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:4px;color:var(--tx2);font-size:14.5px;text-align:center}
+.fine{margin:8px 0 0;color:var(--tx3);font-size:12.5px;text-align:center}
+.st{display:flex;align-items:center;gap:8px;color:var(--tx3);font:600 12.5px/1 var(--font);letter-spacing:.02em}
+.st .dot{width:7px;height:7px;border-radius:50%;background:var(--amb)}
+.ob h3{margin:8px 0 0;font:750 24px/1.12 var(--disp);letter-spacing:-.02em}
+.ob p{margin:6px 0 0;color:var(--tx2);font-size:14.5px}
+.pg{margin-top:14px}
+.pg .bar{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.pg .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#fff;transition:width 900ms var(--eo)}
+.pg .bar b{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--tx2)}
+.pg .lg{display:flex;justify-content:space-between;margin-top:7px;color:var(--tx3);font-size:12.5px}
+.pg .lg span:first-child{color:var(--tx);font-weight:600}
+.sq{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--s1)}
+.av{display:flex}
+.av i{width:30px;height:30px;border-radius:50%;background:var(--s3);box-shadow:0 0 0 2px var(--s1);display:grid;place-items:center;font:700 12.5px/1 var(--disp);font-style:normal}
+.av i+i{margin-left:-8px}
+.av.wait i{background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:shm 1.4s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+.sq>span:not(.av){flex:1;font-size:13.5px;color:var(--tx2)}
+.sq>span b{display:block;color:var(--tx);font-weight:600}
+.acts{margin-top:16px}
+/* удержание */
+.hold{position:relative;overflow:hidden;background:var(--amb);color:#000;-webkit-user-select:none;user-select:none;touch-action:none}
+.hold::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 260ms var(--eo)}
+.hold.on::before{transform:scaleX(1);transition:transform 1200ms linear}
+.hold span{position:relative}
+.hold.on{transform:scale(.98)}
+
+/* 1. маршрут */
+.o1{margin:0 12px}
+.rt{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--s1)}
+.rt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.rt::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.45))}
+.rt svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.rb{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.6;stroke-dasharray:3 4;stroke-linecap:round}
+.rf{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset 1000ms var(--eo)}
+.wp circle{transition:fill 400ms var(--eo),stroke 400ms var(--eo),r 400ms var(--eo)}
+.wp .pu{fill:none;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.wp.cur .pu{animation:pu 1.8s var(--eo) infinite}
+@keyframes pu{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+.fl .gl{opacity:0;transition:opacity 600ms var(--eo)}
+.fl.lit .gl{opacity:1}
+.fl.lit .fm{animation:flk 900ms steps(3) infinite}
+@keyframes flk{50%{opacity:.75}}
+.live{transition:opacity 300ms}
+.rtop{position:absolute;left:12px;right:12px;top:10px;z-index:2;display:flex;justify-content:space-between;font:600 12.5px/1 var(--font)}
+.rtop span{padding:6px 9px;border-radius:10px;background:rgba(0,0,0,.55)}
+.o1 .ob{padding:14px 6px 0}
+.sw-in{animation:swi 420ms var(--eo)}
+@keyframes swi{from{opacity:0;transform:translateY(6px)}}
+
+/* 2. посадочный */
+.tk{margin:0 12px;border-radius:22px;background:var(--s1);overflow:hidden}
+.tk-a{position:relative;height:96px}
+.tk-a img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.8}
+.tk-a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,17,.92),rgba(15,15,17,.2) 70%)}
+.tk-a div{position:absolute;left:16px;top:16px;z-index:1}
+.tk-a small{display:block;color:var(--tx2);font:600 11.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.tk-a b{display:block;margin-top:8px;font:750 24px/1 var(--disp);letter-spacing:-.02em}
+.tk-a .nr{position:absolute;right:14px;top:14px;left:auto;z-index:1;font:600 12.5px/1 var(--font);color:var(--tx2)}
+.tk-f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 10px;padding:16px}
+.tk-f .w2{grid-column:span 2}
+.tk-f small{display:block;color:var(--tx3);font-size:11.5px;letter-spacing:.03em}
+.tk-f b{display:block;margin-top:3px;font:650 14.5px/1.2 var(--font)}
+.tk-f b.mut{color:var(--tx3);font-weight:500}
+.stp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 16px 16px}
+.stp i{font-style:normal;height:30px;border-radius:8px;display:grid;place-items:center;font:650 10.5px/1 var(--font);color:var(--tx3);box-shadow:inset 0 0 0 1px var(--line);transition:background 300ms,color 300ms,box-shadow 300ms}
+.stp i.ok{background:#fff;color:#000;box-shadow:none}
+.stp i.cur{color:var(--tx);box-shadow:inset 0 0 0 1.5px #fff}
+.stp i.cur.act{color:var(--amb);box-shadow:inset 0 0 0 1.5px var(--amb)}
+.stp i.bang{animation:bang 360ms var(--eo)}
+@keyframes bang{from{transform:scale(1.35) rotate(-6deg)}}
+.perf{position:relative;height:22px}
+.perf::before,.perf::after{content:"";position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:#000}
+.perf::before{left:-11px}.perf::after{right:-11px}
+.perf i{position:absolute;left:18px;right:18px;top:10px;border-top:1.5px dashed rgba(255,255,255,.18)}
+.stub{padding:6px 16px 18px}
+.stub .ob h3{margin-top:0;font-size:21px}
+.stamp{display:inline-block;margin:6px 0 4px;padding:8px 12px;border:2px solid #fff;border-radius:8px;font:800 13px/1.15 var(--disp);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-4deg)}
+.stamp small{display:block;font:600 11px/1 var(--font);letter-spacing:.04em;color:var(--tx2);margin-top:4px}
+.stamp.in{animation:stamp 300ms cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{opacity:0;transform:rotate(-4deg) scale(1.7)}}
+
+/* 3. лента */
+.o3h{display:flex;gap:12px;align-items:center;padding:0 16px}
+.o3h .im{width:84px;flex:none;border-radius:10px}
+.o3h b{display:block;font:700 17px/1.2 var(--disp)}
+.o3h span{font-size:13px;color:var(--tx2)}
+.sg6{display:flex;gap:3px;margin:14px 16px 0}
+.sg6 i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14);transition:background 400ms}
+.sg6 i.on{background:#fff}
+.sg6 i.act{background:var(--amb)}
+.o3s{padding:8px 16px 0}
+.tl{list-style:none;margin:16px 0 0;padding:0 16px}
+.tl li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:10px;padding:0 0 14px}
+.tl li::before{content:"";position:absolute;left:58px;top:16px;bottom:-2px;width:1px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl time{color:var(--tx3);font-size:12.5px;padding-top:1px;text-align:right}
+.tl .tx{position:relative;padding-left:16px;font-size:14px;line-height:1.4}
+.tl .tx::before{content:"";position:absolute;left:-5px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--tx3)}
+.tl li.now .tx::before{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.tl li.act .tx{color:var(--amb)}
+.tl li.act .tx::before{background:var(--amb)}
+.bub{display:block;margin-top:6px;padding:9px 12px;border-radius:4px 14px 14px 14px;background:var(--s2);color:var(--tx2);font-size:13.5px}
+.bub b{display:block;color:var(--tx);font-weight:600;font-size:12.5px;margin-bottom:2px}
+.tl li.nw{animation:swi 460ms var(--eo) both}
+.mb{position:sticky;bottom:12px;z-index:3;margin:8px 12px 0;padding:10px;border-radius:20px;background:rgba(24,24,27,.94);box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px var(--line)}
+.mb .ghost{height:36px}
+
+/* всё вокруг заказа */
+.oc{display:flex;gap:12px;align-items:center;width:calc(100% - 24px);margin:0 12px;padding:10px;border-radius:18px;background:var(--s1)}
+.oc .im{width:96px;flex:none;border-radius:11px}
+.oc .t{flex:1}
+.oc b{display:block;font:700 15.5px/1.2 var(--disp)}
+.oc .s{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:var(--tx2)}
+.oc .s .dot{width:7px;height:7px;border-radius:50%;background:var(--amb)}
+.oc .sg6{margin:8px 0 0}
+.oc svg.ch{flex:none;width:18px;height:18px;color:var(--tx3)}
+.gift{display:flex;gap:12px;align-items:center;margin:0 12px;padding:12px;border-radius:18px;background:var(--s1)}
+.gift .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--s2);display:grid;place-items:center}
+.gift .ic svg{width:28px;height:28px}
+.gift b{display:block;font:650 15px/1.2 var(--font)}
+.gift span{display:block;margin-top:3px;font-size:13px;color:var(--tx2)}
+.hist{list-style:none;margin:0 12px;padding:0;border-radius:18px;background:var(--s1);overflow:hidden}
+.hist li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist .t{flex:1;color:var(--tx3);font-size:13px}
+.hist .t b{display:block;color:var(--tx2);font:600 14.5px/1.25 var(--font)}
+.hist .rp{flex:none;height:32px;padding:0 12px;border-radius:16px;background:var(--s2);font:600 13px/32px var(--font);color:var(--tx)}
+.gap{height:22px}
+.empty{padding:24px 24px 8px;text-align:center}
+.empty svg{width:120px;height:120px;margin:0 auto}
+.empty h3{margin:10px 0 0;font:750 22px/1.15 var(--disp)}
+.empty p{margin:6px auto 18px;max-width:30ch;color:var(--tx2);font-size:14.5px}
+.empty .cta{width:auto;display:inline-flex;padding:0 26px}
+/* шторки */
+.pn{padding:6px 18px 4px}
+.pn h3{margin:0;font:750 22px/1.15 var(--disp);letter-spacing:-.02em}
+.pn .sub{margin:4px 0 14px;color:var(--tx2);font-size:14px}
+.day{margin-top:12px;color:var(--tx3);font:600 12.5px/1 var(--font)}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.slots button{height:42px;padding:0 16px;border-radius:12px;background:var(--s2);font:650 15px/42px var(--font);transition:background 200ms,color 200ms}
+.slots button[aria-pressed=true]{background:#fff;color:#000}
+.rad{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:14px;background:var(--s2);font-size:15px}
+.rad+.rad{margin-top:6px}
+.rad i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--tx3);transition:box-shadow 200ms}
+.rad[aria-checked=true] i{box-shadow:inset 0 0 0 6px #fff}
+textarea{display:block;width:100%;margin-top:10px;min-height:76px;padding:12px 14px;border:0;border-radius:14px;background:var(--s2);color:var(--tx);font:15px/1.4 var(--font);resize:none}
+.pn .cta{margin-top:14px}
+.sheet{position:fixed;inset:0;z-index:60;visibility:hidden}
+.sheet.on{visibility:visible}
+.sheet .scr{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity 360ms var(--eo)}
+.sheet.on .scr{opacity:1}
+.sheet .bd{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:10px 0 24px;border-radius:26px 26px 0 0;background:#111113;transform:translateY(100%);transition:transform 480ms var(--ed)}
+.sheet.on .bd{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--s3);margin:0 auto 12px}
+.rcp{margin:0 12px;padding:16px;border-radius:18px;background:var(--s1)}
+.rcp h3{margin:0;font:750 20px/1.2 var(--disp)}
+.rcp dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:14px}
+.rcp dt{color:var(--tx2)}
+.rcp dd{margin:0;text-align:right}
+.rcp .tot{padding-top:10px;border-top:1px dashed rgba(255,255,255,.16);font-weight:700;color:var(--tx)}
+.pz{margin:12px 12px 0;padding:14px 16px;border-radius:18px;background:var(--s1)}
+.pz b{display:block;font:650 15px/1.2 var(--font)}
+.pz span{display:block;margin-top:2px;color:var(--tx2);font-size:13px}
+.pz .seg{display:flex;gap:4px;margin-top:10px}
+.pz .seg i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.pz .seg i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.pz .seg i.on::after{transform:none}
+.pz .seg i.new::after{transition:transform 700ms var(--eo) 300ms}
+.rate{margin:12px 12px 0;padding:14px 16px;border-radius:18px;background:var(--s1)}
+.rate b{display:block;font:650 15px/1.2 var(--font)}
+.stars{display:flex;gap:6px;margin-top:10px}
+.stars button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--s2);color:var(--tx3);transition:color 200ms,transform 200ms var(--eo)}
+.stars button.on{color:#fff}
+.stars button:active{transform:scale(.9)}
+.stars svg{width:22px;height:22px}
+.tg2{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tg2 button{height:34px;padding:0 12px;border-radius:17px;background:var(--s2);color:var(--tx2);font:600 13px/34px var(--font);transition:background 200ms,color 200ms}
+.tg2 button[aria-pressed=true]{background:#fff;color:#000}
+.gtl{list-style:none;margin:14px 12px 0;padding:14px 16px;border-radius:18px;background:var(--s1)}
+.gtl li{position:relative;padding:0 0 14px 26px;font-size:14px;color:var(--tx3)}
+.gtl li:last-child{padding-bottom:0}
+.gtl li::before{content:"";position:absolute;left:4px;top:5px;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--tx3)}
+.gtl li::after{content:"";position:absolute;left:8px;top:18px;bottom:2px;width:1px;background:var(--line)}
+.gtl li:last-child::after{display:none}
+.gtl li.ok{color:var(--tx2)}
+.gtl li.ok::before{background:#fff;box-shadow:none}
+.gtl li.cur{color:var(--tx)}
+.gtl li.cur::before{box-shadow:inset 0 0 0 2px #fff,0 0 0 4px rgba(255,255,255,.12)}
+.gtl small{display:block;color:var(--tx3);font-size:12.5px;margin-top:1px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#000;padding:12px 18px;border-radius:14px;font:600 14px/1.2 var(--font);transition:opacity .3s var(--eo),transform .3s var(--eo);pointer-events:none;z-index:99;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}.hold.on::before{transition-duration:1200ms!important}}
+</style></head><body><div class="wrap">
+
+<header class="top"><h1>Заказы: 3 варианта</h1>
+<p>Как выглядит заказ после покупки, на всех шагах. Переключатель сверху меняет шаг сразу во всех вариантах. Кнопки в карточках тоже работают: выбор времени, подтверждение выноса, спор.</p>
+<p>Пока ты не ответил на вопросы, взял такие допущения:</p>
+<ul><li><b>Переписка в Telegram.</b> «Написать отряду» открывает чат заказа, бот создаёт его сам.</li><li><b>Время выбираешь ты</b> из слотов, которые предложил лидер отряда.</li><li><b>Вынос подтверждаешь ты</b>, удержанием кнопки. Без ответа заказ закроется сам через 24 часа. Есть «Что-то не так» — это спор.</li><li><span class="amb"><b>Янтарный</b></span> = нужно твоё действие. Всё остальное монохром.</li></ul></header>
+
+<div class="sw"><small>Шаг заказа</small><div class="swr" id="swr"></div></div>
+
+<section class="v"><div class="vh"><span class="no">1</span><div><h2>Маршрут</h2><p>Заказ — это путь отряда по карте, от заброски до точки эвакуации. Линия дорастает до текущего шага, в конце горит сигнальная ракета, когда пора подтверждать вынос.</p></div></div>
+<div class="ph"><div class="pt"><h2>Заказы</h2></div><div class="o1" id="o1"></div></div></section>
+
+<section class="v"><div class="vh"><span class="no">2</span><div><h2>Посадочный на рейд</h2><p>Заказ как билет: карта, время, отряд, цель. Шаги отмечаются штампами. Вынос подтверждаешь удержанием — корешок отрывается, на билете остаётся штамп.</p></div></div>
+<div class="ph"><div class="pt"><h2>Заказы</h2></div><div class="tk" id="o2"></div></div></section>
+
+<section class="v"><div class="vh"><span class="no">3</span><div><h2>Лента</h2><p>Как трекинг доставки: события сверху вниз, сообщения лидера отряда прямо в ленте, главная кнопка всегда внизу.</p></div></div>
+<div class="ph"><div class="pt"><h2>Заказ № 1042</h2></div><div id="o3"></div></div></section>
+
+<header class="top" style="padding-top:48px"><h1>Всё вокруг заказа</h1><p>Эти блоки общие, их возьмём в любой вариант.</p></header>
+
+<section class="v"><div class="vh"><span class="no">А</span><div><h2>Вкладка «Заказы» целиком</h2><p>Сверху активные, ниже подарки, внизу история. Завершённые серые, без подписей «выполнен».</p></div></div>
+<div class="ph"><div class="pt"><h2>Заказы</h2></div><span class="lbl">Активные</span><div id="eA"></div><div class="gap"></div><span class="lbl">Подарки</span>
+ <div class="gift"><span class="ic" id="gic"></span><span style="flex:1"><b>Ферма для @nik_frost</b><span>Ракета у друга. Взлетит 1 января в 00:00</span></span></div><div class="gap"></div>
+ <span class="lbl">История</span><ul class="hist"><li><span class="t"><b>Ферма × 2</b>28 ноября · 1 980 ₽</span><button class="rp" data-toast="Демо: откроется покупка с теми же параметрами">Повторить</button></li><li><span class="t"><b>10 млн коэнов</b>21 ноября · 4 490 ₽</span><button class="rp" data-toast="Демо: откроется покупка с теми же параметрами">Повторить</button></li><li><span class="t"><b>Нортридж × 1</b>14 ноября · спор решён, 2 290 ₽ вернули</span></li></ul></div></section>
+
+<section class="v"><div class="vh"><span class="no">Б</span><div><h2>Пока заказов нет</h2><p>Пустой экран для нового пользователя.</p></div></div>
+<div class="ph"><div class="empty"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="99" rx="40" ry="7" fill="#18181B"/><g transform="rotate(9 60 96)"><path d="M55.5 98 L57.2 46 H62.8 L64.5 98Z" fill="#6E2A24"/><path d="M57.2 46 H62.8 L63.4 64 H56.6Z" fill="#7E322B"/><rect x="55.6" y="38" width="8.8" height="9" rx="2" fill="#8E8A82"/><path d="M56.4 74h7.6" stroke="#4A1D19" stroke-width="2"/></g><path d="M44 100 q16 -7 32 0" fill="none" stroke="#F5F5F7" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/><g fill="#F5F5F7" fill-opacity=".12"><ellipse cx="16" cy="104" rx="3" ry="1.6"/><ellipse cx="26" cy="101" rx="3" ry="1.6"/><ellipse cx="96" cy="105" rx="3" ry="1.6"/><ellipse cx="106" cy="102" rx="3" ry="1.6"/></g></svg>
+ <h3>Заказов пока нет</h3><p>Выбери карту, отряд пойдёт с тобой. Первый рейд начнёт пропуск.</p><button class="cta" data-toast="Демо: откроется каталог">Открыть каталог</button></div></div></section>
+
+<section class="v"><div class="vh"><span class="no">В</span><div><h2>Выбор времени</h2><p>Шторка открывается из шага «Отряд». Лидер предлагает слоты, ты выбираешь один.</p></div></div>
+<div class="ph"><div class="pn" id="eV"></div></div></section>
+
+<section class="v"><div class="vh"><span class="no">Г</span><div><h2>Что-то не так</h2><p>Шторка из шага «Вынос». Деньги остаются замороженными, пока поддержка не решит.</p></div></div>
+<div class="ph"><div class="pn" id="eG"></div></div></section>
+
+<section class="v"><div class="vh"><span class="no">Д</span><div><h2>Готово: чек, пропуск, оценка</h2><p>То, что видно после подтверждения выноса. Осколок дорисовывается в пропуск, когда блок появляется на экране.</p></div></div>
+<div class="ph" id="eD"><div class="rcp"><h3>Чек</h3><dl><dt>Телецентр, 3 рейда × 1 990 ₽</dt><dd class="num">5 970 ₽</dd><dt>Скидка пропуска</dt><dd>нет</dd><dt>Оплата</dt><dd>Telegram Stars</dd><dt>Заморожено</dt><dd class="num">5 дек, 14:02</dd><dt>Передано отряду</dt><dd class="num">5 дек, 22:24</dd><dt class="tot">Итого</dt><dd class="tot num">5 970 ₽</dd></dl><p class="fine" style="text-align:left">Заказ № 1042. Копия чека придёт в бот.</p></div>
+ <div class="pz" id="pz"><b>Пропуск «Телецентр»: 5 из 5</b><span>Скидка 15% открыта на следующий рейд на этой карте</span><span class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="new"></i></span></div>
+ <div class="rate"><b>Как сыграл отряд?</b><div class="stars" id="stars"></div><div class="tg2" id="tg2"><button>Больше цели</button><button>Быстро</button><button>Всё объясняли</button><button>Вежливо</button></div><button class="cta" style="margin-top:14px" data-toast="Демо: оценка ушла лидеру отряда">Отправить оценку</button></div>
+ <div style="padding:6px 12px 0"><button class="ghost" data-toast="Демо: откроется покупка с теми же параметрами">Повторить заказ</button></div></div></section>
+
+<section class="v"><div class="vh"><span class="no">Е</span><div><h2>Подарок: что видит отправитель</h2><p>Карточка подарка из вкладки. Путь ракеты от покупки до рейда друга.</p></div></div>
+<div class="ph"><div class="gift" style="margin-bottom:0"><span class="ic" id="gic2"></span><span style="flex:1"><b>Ферма для @nik_frost</b><span>990 ₽ · куплено 3 декабря</span></span></div>
+ <ol class="gtl"><li class="ok">Оплачено<small>3 декабря, 19:40</small></li><li class="ok">Друг получил ракету в Telegram<small>3 декабря, 19:41</small></li><li class="cur">Запустит 1 января в 00:00<small>Через <span class="num" id="ny"></span></small></li><li>Выберет время рейда</li><li>Рейд с отрядом</li></ol>
+ <div style="padding:14px 12px 0"><button class="cta" style="background:var(--s2);color:var(--tx)" data-toast="Демо: бот напомнит другу">Напомнить другу</button></div></div></section>
+
+</div>
+<div class="sheet" id="sh" aria-hidden="true"><div class="scr" data-close></div><div class="bd" role="dialog" aria-modal="true" tabindex="-1"><div class="grab"></div><div class="pn" id="shb"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,EO='cubic-bezier(.23,1,.32,1)';
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(n);
+let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+const hap=t=>{try{Telegram.WebApp.HapticFeedback.notificationOccurred(t||'success')}catch(e){}};
+const I={chev:'<path d="M9 6l6 6-6 6"/>',send:'<path d="M21 4L3 11l7 2.5M21 4l-4.5 16-6.5-6.5M21 4L10 13.5"/>',play:'<path d="M7 5l12 7-12 7z" fill="currentColor"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>'};
+const ic=(k,cls)=>`<svg ${cls?`class="${cls}" `:''}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const flareIc=`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M12 25l1.2-13h3.6L18 25z" fill="#C9473B"/><rect x="12.4" y="9" width="5.2" height="3.4" rx="1" fill="#E9E4DA"/><circle cx="15" cy="6.5" r="2.6" fill="#FFD98F"/><circle cx="15" cy="6.5" r="5" fill="#FFD98F" opacity=".18"/></svg>`;
+$('gic').innerHTML=flareIc;$('gic2').innerHTML=flareIc;
+
+/* ===== модель заказа (пример) ===== */
+const STG=['Оплачен','Отряд','Время','Рейд','Вынос','Готово'];
+const S={
+ paid:{i:0,t:'Оплачен',h:'Ищем отряд',p:'Деньги заморожены: отряд получит их, только когда ты подтвердишь вынос. Подбор обычно занимает 5–15 минут.',sec:['Отменить и вернуть деньги','Демо: деньги вернутся сразу, пока отряд не назначен'],short:'Ищем отряд'},
+ squad:{i:1,t:'Отряд',h:'Отряд принял заказ',p:'Лидер предложил время. Выбери удобное, остальное он возьмёт на себя.',cta:'Выбрать время',open:'time',act:1,short:'Выбери время'},
+ time:{i:2,t:'Время',h:'Сегодня в 21:00',p:'Зайди в игру за 10 минут: Север пришлёт приглашение в отряд.',cta:'Написать отряду',tg:1,sec:['Перенести','time'],short:'Сегодня в 21:00'},
+ raid:{i:3,t:'Рейд',h:'Идёт рейд 2 из 3',p:'Если от тебя что-то понадобится, отряд напишет в чат.',cta:'Написать отряду',tg:1,prog:7.8,short:'Рейд 2 из 3'},
+ conf:{i:4,t:'Вынос',h:'Проверь склад',p:'Отряд закончил. Если всё на месте, подтверди, и деньги уйдут отряду.',hold:'Удерживай, чтобы подтвердить вынос',act:1,prog:11.2,sec:['Что-то не так','disp'],auto:'Без ответа заказ закроется сам через 23 ч 41 мин',short:'Подтверди вынос'},
+ done:{i:5,t:'Готово',h:'Рейд закрыт',p:'Деньги ушли отряду. В пропуск «Телецентр» добавлен пятый осколок: скидка 15% открыта.',cta:'Повторить заказ',rep:1,sec:['Чек','Демо: чек — в блоке «Д» ниже'],short:'Готово'},
+ guar:{i:3,t:'Гарантия',h:'Доигрываем бесплатно',p:'За 3 рейда до цели не хватило. Отряд проведёт ещё рейд за свой счёт, сегодня в 22:30.',cta:'Написать отряду',tg:1,prog:8.9,short:'Доп. рейд по гарантии'},
+ disp:{i:4,t:'Спор',h:'Спор открыт',p:'Деньги остаются замороженными. Поддержка посмотрит запись рейда и ответит в течение 24 часов.',cta:'Написать в поддержку',sup:1,short:'Спор открыт'}};
+const KEYS=Object.keys(S),GOAL=10.5;let K='squad',slotTxt='Сегодня в 21:00';
+const mln=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:1});
+const subs=new Set();const on=f=>subs.add(f);
+function setK(k,from){if(k===K)return;const prev=K;K=k;subs.forEach(f=>f(k,prev,from));
+ $('swr').querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+
+/* общий текстовый блок шага */
+const stLine=s=>`<span class="st">${s.act?'<span class="dot"></span>':''}${s.i<5&&!['guar','disp'].includes(K)?`Шаг ${s.i+1} из 6 · `:''}${s.t}${s.act?' · нужно твоё действие':''}</span>`;
+const prog=s=>s.prog==null?'':`<div class="pg"><div class="bar"><i style="width:${Math.min(100,s.prog/12*100)}%"></i><b style="left:${GOAL/12*100}%"></b></div><div class="lg"><span class="num">Вынесено ${mln(s.prog)} млн</span><span class="num">цель ${mln(GOAL)}</span></div></div>`;
+const squad=s=>s.i===0?`<div class="sq"><span class="av wait"><i></i><i></i><i></i></span><span><b>Подбираем отряд</b>Три игрока с рейтингом от 4,7</span></div>`:`<div class="sq"><span class="av"><i>С</i><i>Ш</i><i>В</i></span><span><b>Север, Шрам, Ветер</b>Лидер Север · 4,9 из 5 · 312 рейдов</span></div>`;
+const acts=(s,cls)=>`<div class="acts">${s.hold?`<button class="cta hold" data-hold><span>${s.hold}</span></button>`:s.cta?`<button class="cta" data-cta>${s.tg||s.sup?ic('send'):''}${s.cta}</button>`:''}${s.sec?`<button class="ghost" data-sec>${s.sec[0]}</button>`:''}${s.auto?`<p class="fine">${s.auto}</p>`:''}</div>`;
+document.addEventListener('click',e=>{const s=S[K];
+ if(e.target.closest('[data-cta]')){if(s.open)openSheet(s.open);else if(s.tg)toast('Демо: откроется чат заказа в Telegram');else if(s.sup)toast('Демо: откроется чат с поддержкой');else if(s.rep)toast('Демо: откроется покупка с теми же параметрами');return}
+ if(e.target.closest('[data-sec]')){const v=s.sec[1];if(v==='time'||v==='disp')openSheet(v);else toast(v);return}
+ const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast)});
+
+/* удержание: 1,2 с, отпустил раньше — отмена */
+let hT=0,hEl=null;
+const hStart=el=>{if(hEl)return;hEl=el;el.classList.add('on');hT=setTimeout(()=>{const v=el.closest('#o2');hEl=null;el.classList.remove('on');hap('success');
+ if(v&&!reduce){const st=v.querySelector('.stub');st.animate([{transform:'none',opacity:1},{transform:'translateY(26px) rotate(-2.5deg)',opacity:0}],{duration:380,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}).onfinish=()=>setK('done','tear')}else setK('done')},1200)};
+const hStop=()=>{if(!hEl)return;clearTimeout(hT);hEl.classList.remove('on');hEl=null};
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-hold]');if(h){e.preventDefault();hStart(h)}});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,hStop));
+document.addEventListener('pointerout',e=>{if(hEl&&hEl.contains(e.target)&&!hEl.contains(e.relatedTarget))hStop()});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('[data-hold]');if(h&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)hStart(h)}});
+document.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')hStop()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+
+/* ===== 1. маршрут ===== */
+(()=>{const o=$('o1'),D='M22 152 C60 156 76 112 112 116 S158 146 190 108 S236 66 280 64',T=[0,.19,.38,.57,.78,1];
+ o.innerHTML=`<div class="rt"><img src="img/tv-g.webp" alt=""><svg viewBox="0 0 320 180" aria-hidden="true"><defs><radialGradient id="fg"><stop offset="0" stop-color="#FFD98F" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98F" stop-opacity="0"/></radialGradient></defs>
+  <path class="rb" d="${D}"/><path class="rf" id="rf" d="${D}"/><g id="wps"></g><circle class="live" id="live" r="3.6" fill="#fff"/>
+  <g class="fl" id="fl"><circle class="gl" cx="0" cy="-14" r="20" fill="url(#fg)"/><path d="M-2 0 L-1.2-10 H1.2 L2 0Z" fill="#C9473B"/><rect x="-1.8" y="-12" width="3.6" height="2.4" rx=".6" fill="#E9E4DA"/><circle class="gl fm" cx="0" cy="-14.5" r="2.6" fill="#FFD98F"/></g></svg>
+  <div class="rtop"><span>№ 1042</span><span>Телецентр × 3</span></div></div><div class="ob" id="ob1"></div>`;
+ const rf=$('rf'),L=rf.getTotalLength(),P=T.map(t=>rf.getPointAtLength(L*t));rf.style.strokeDasharray=L;rf.style.strokeDashoffset=L;
+ $('wps').innerHTML=P.map((p,i)=>`<g class="wp" data-i="${i}"><circle class="pu" cx="${p.x}" cy="${p.y}" r="6"/><circle class="c" cx="${p.x}" cy="${p.y}" r="4.5"/></g>`).join('');
+ const fl=$('fl');fl.setAttribute('transform',`translate(${P[5].x+13} ${P[5].y+6}) scale(1.45)`);
+ const frac=s=>s.prog!=null&&s.i===3?T[3]+(T[4]-T[3])*Math.min(.92,s.prog/GOAL):T[s.i];
+ function u(k,prev,from){const s=S[k],f=frac(s);rf.style.strokeDashoffset=L*(1-Math.max(f,.002));
+  $('wps').querySelectorAll('.wp').forEach((g,i)=>{const c=g.querySelector('.c'),pu=g.querySelector('.pu'),cur=i===s.i&&k!=='done',col=s.act?'#FFD98F':'#fff';
+   g.classList.toggle('cur',cur);pu.style.stroke=col;
+   if(i<s.i||k==='done'){c.setAttribute('fill','#fff');c.setAttribute('stroke','none');c.setAttribute('r',4.5)}
+   else if(cur){c.setAttribute('fill','#000');c.setAttribute('stroke',k==='disp'?'#A1A1A6':col);c.setAttribute('stroke-width',2.2);c.setAttribute('r',6)}
+   else{c.setAttribute('fill','rgba(0,0,0,.6)');c.setAttribute('stroke','rgba(255,255,255,.55)');c.setAttribute('stroke-width',1.4);c.setAttribute('r',4)}});
+  fl.classList.toggle('lit',k==='conf');
+  const lv=$('live'),showLive=s.i===3;lv.style.opacity=showLive?1:0;if(showLive){const p=rf.getPointAtLength(L*f);lv.setAttribute('cx',p.x);lv.setAttribute('cy',p.y)}
+  const ob=$('ob1');ob.innerHTML=`${stLine(s)}<h3>${s.h}</h3><p>${s.p}</p>${prog(s)}${s.i>=1&&k!=='done'?squad(s):s.i===0?squad(s):''}${acts(s)}`;if(prev&&!reduce){ob.classList.remove('sw-in');void ob.offsetWidth;ob.classList.add('sw-in')}}
+ on(u);u(K)})();
+
+/* ===== 2. посадочный ===== */
+(()=>{const o=$('o2');
+ const time=k=>({paid:0,squad:0,guar:'Сегодня в 22:30'}[k]??slotTxt);
+ const goal=s=>s.prog!=null?`${mln(s.prog)} / ${mln(GOAL)} млн`:`${mln(GOAL)} млн`;
+ o.innerHTML=`<div class="tk-a"><img src="img/tv.webp" alt=""><div><small>Посадочный на рейд</small><b>Телецентр</b></div><span class="nr num">№ 1042</span></div><div class="tk-f" id="tf2"></div><div class="stp" id="stp2">${STG.map(t=>`<i>${t}</i>`).join('')}</div><div class="perf"><i></i></div><div class="stub" id="stub2"></div>`;
+ function u(k,prev,from){const s=S[k],t=time(k);
+  $('tf2').innerHTML=`<span class="w2"><small>Время</small><b class="${t?'':'mut'}">${t||'выберешь, когда отряд предложит'}</b></span><span><small>Рейдов</small><b class="num">${k==='guar'?'3 + 1':'3'}</b></span><span><small>Отряд</small><b class="${s.i?'':'mut'}">${s.i?'Север + 2':'подбираем'}</b></span><span><small>Цель</small><b class="num">${goal(s)}</b></span><span><small>${k==='done'?'Передано':'Заморожено'}</small><b class="num">5 970 ₽</b></span>`;
+  const was=prev?S[prev]:null;
+  $('stp2').querySelectorAll('i').forEach((el,i)=>{const ok=i<s.i||k==='done',cur=i===s.i&&k!=='done';const wasOk=was&&(i<was.i||prev==='done');
+   el.className=(ok?'ok':'')+(cur?' cur':'')+(cur&&s.act?' act':'');el.textContent=i===s.i&&k==='guar'?'Рейд 4':i===s.i&&k==='disp'?'Спор':STG[i];if(ok&&!wasOk&&prev&&!reduce){void el.offsetWidth;el.classList.add('bang')}});
+  const st=$('stub2');st.getAnimations().forEach(a=>a.cancel());
+  st.innerHTML=k==='done'?`<span class="stamp${prev?' in':''}">Вынос подтверждён<small class="num">5 декабря, 22:24</small></span><div class="ob"><p>${s.p}</p></div>${acts(s)}`:`<div class="ob"><h3>${s.h}</h3><p>${s.p}</p>${prog(s)}</div>${acts(s)}`;
+  if(prev&&from!=='tear'&&!reduce){st.classList.remove('sw-in');void st.offsetWidth;st.classList.add('sw-in')}}
+ on(u);u(K)})();
+
+/* ===== 3. лента ===== */
+(()=>{const o=$('o3');
+ const m=(a,t)=>({msg:[a,t]});
+ const R1=['21:04','Рейд 1 закончен: вынесено 4,1 млн'],R2=['21:43','Рейд 2 закончен: вынесено 3,7 млн'];
+ const E={paid:[['14:02','Оплачено 5 970 ₽. Деньги заморожены до подтверждения выноса'],['сейчас','Подбираем отряд','now']],
+  squad:[['14:09','Отряд принял заказ: Север (лидер), Шрам, Ветер',m('Север','Привет! Могу сегодня в 21:00 или 22:30, завтра с 19:00. Выбери в приложении, как удобно')],['сейчас','Выбери время рейда','act']],
+  time:[['14:12','Ты выбрал время: сегодня в 21:00',m('Север','Принял. В 20:50 кину приглашение в игре')]],
+  raid:[R1,['сейчас','Идёт рейд 2 из 3','now']],
+  conf:[R1,R2,['22:20','Рейд 3 закончен: вынесено 3,4 млн. Всего 11,2 млн при цели 10,5'],['сейчас','Проверь склад и подтверди вынос','act']],
+  done:[R1,R2,['22:20','Рейд 3 закончен: вынесено 3,4 млн. Всего 11,2 млн при цели 10,5'],['22:24','Ты подтвердил вынос. 5 970 ₽ ушли отряду'],['22:24','Пропуск «Телецентр»: 5 из 5, скидка 15% открыта']],
+  guar:[R1,R2,['22:20','Рейд 3 закончен: вынесено 1,1 млн. Всего 8,9 млн из 10,5'],['22:21','Гарантия: отряд проведёт ещё рейд бесплатно',m('Север','Не добрали, доиграем. Жду в 22:30, приглашение кину сам')],['22:30','Рейд 4 по гарантии','now']],
+  disp:[R1,R2,['22:20','Рейд 3 закончен: всего 11,2 млн при цели 10,5'],['22:26','Ты открыл спор: «Вынесли меньше, чем видно в ленте»'],['сейчас','Поддержка разбирается, ответ до 24 часов','now']]};
+ const ORD=['paid','squad','time','raid','conf','done'];
+ const evs=k=>{E.time[0][1]='Ты выбрал время: '+slotTxt.toLowerCase();if(k==='guar'||k==='disp')return[...E.paid.slice(0,1),...E.squad.slice(0,1),...E.time,...E[k]];const n=ORD.indexOf(k);let out=[];ORD.slice(0,n+1).forEach((x,j)=>{let a=E[x];if(j<n)a=a.filter(e=>e[2]!=='now'&&e[2]!=='act');if(x==='raid'&&j<n)a=[];if(x==='conf'&&j<n)a=[];out=out.concat(a)});return out};
+ o.innerHTML=`<div class="o3h"><span class="im"><img src="img/tv.webp" alt=""></span><span><b>Телецентр × 3</b><span class="num">5 970 ₽ · Север, Шрам, Ветер</span></span></div><div class="sg6" id="sg3">${STG.map(()=>'<i></i>').join('')}</div><div class="o3s" id="st3"></div><ol class="tl" id="tl3"></ol><div class="mb" id="mb3"></div>`;
+ let shown=[];
+ function u(k,prev){const s=S[k],L=evs(k);
+  $('sg3').querySelectorAll('i').forEach((el,i)=>el.className=i<s.i||k==='done'?'on':i===s.i&&s.act?'act':'');
+  $('st3').innerHTML=stLine(s);
+  const keyOf=e=>e[0]+e[1];const fwd=prev&&L.length>=shown.length&&shown.every((x,i)=>L[i]&&keyOf(L[i])===x);
+  $('tl3').innerHTML=L.map((e,i)=>{const x=e[2],cls=(x==='now'?'now':x==='act'?'act':'')+(prev&&!reduce&&(!fwd||i>=shown.length)?' nw':'');
+   return `<li class="${cls}" style="animation-delay:${fwd?(i-shown.length)*90:i*40}ms"><time class="num">${e[0]}</time><span class="tx">${e[1]}${x&&x.msg?`<span class="bub"><b>${x.msg[0]}</b>${x.msg[1]}</span>`:''}</span></li>`}).join('');
+  shown=L.map(keyOf);
+  $('mb3').innerHTML=acts(s).replace('<div class="acts">','<div>')}
+ on(u);u(K)})();
+
+/* ===== А: активный заказ во вкладке ===== */
+const fA=k=>{const s=S[k];$('eA').innerHTML=`<button class="oc" data-toast="Демо: откроется заказ"><span class="im"><img src="img/tv.webp" alt=""></span><span class="t"><b>Телецентр × 3</b><span class="s">${s.act?'<span class="dot"></span>':''}${s.short}</span><span class="sg6">${STG.map((_,i)=>`<i class="${i<s.i||k==='done'?'on':i===s.i&&s.act?'act':''}"></i>`).join('')}</span></span>${ic('chev','ch')}</button>`};on(fA);fA(K);
+
+/* ===== шторки ===== */
+const SLOTS=[['Сегодня',['21:00','22:30']],['Завтра',['19:00','21:00','22:30']],['Воскресенье',['14:00','18:00']]];
+let slot='Сегодня|21:00',why=0;
+const timeHTML=()=>`<h3>Время рейда</h3><p class="sub">Север предложил эти слоты. Время твоё, по часам телефона.</p>${SLOTS.map(([d,ts])=>`<div class="day">${d}</div><div class="slots">${ts.map(t=>`<button data-slot="${d}|${t}" aria-pressed="${slot===d+'|'+t}">${t}</button>`).join('')}</div>`).join('')}<button class="cta" data-pick>Выбрать: ${slot.replace('|',', ').toLowerCase()}</button><button class="ghost" data-toast="Демо: откроется чат заказа в Telegram">Ни одно не подходит — написать отряду</button>`;
+const WHY=['Вынесли меньше, чем видно в ленте','Отряд не пришёл или ушёл раньше','Пропало моё снаряжение','Другое'];
+const dispHTML=()=>`<h3>Что-то не так?</h3><p class="sub">Деньги останутся замороженными, пока поддержка не решит. Обычно это до 24 часов.</p><div role="radiogroup" aria-label="Причина">${WHY.map((w,i)=>`<button class="rad" role="radio" data-why="${i}" aria-checked="${i===why}"><i></i>${w}</button>`).join('')}</div><textarea placeholder="Что случилось? Можно приложить скриншот склада в чате с поддержкой" aria-label="Подробности"></textarea><button class="cta" data-dispute>Открыть спор</button>`;
+$('eV').innerHTML=timeHTML();$('eG').innerHTML=dispHTML();
+let shOpen=null,lastF=null;
+function openSheet(v){const sh=$('sh');lastF=document.activeElement;shOpen=v;$('shb').innerHTML=v==='time'?timeHTML():dispHTML();sh.classList.add('on');sh.setAttribute('aria-hidden','false');setTimeout(()=>sh.querySelector('.bd').focus(),50)}
+function closeSheet(){const sh=$('sh');sh.classList.remove('on');sh.setAttribute('aria-hidden','true');shOpen=null;if(lastF)lastF.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shOpen)closeSheet()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeSheet();return}
+ const sl=e.target.closest('[data-slot]');if(sl){slot=sl.dataset.slot;const box=sl.closest('.pn');box.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',b===sl));box.querySelector('[data-pick]').textContent='Выбрать: '+slot.replace('|',', ').toLowerCase();return}
+ if(e.target.closest('[data-pick]')){slotTxt=slot.replace('|',' в ');S.time.h=slotTxt;S.time.short=slotTxt;if(shOpen){closeSheet();setTimeout(()=>setK('time'),250)}else toast('Демо: в карточке откроется шаг «Время»');return}
+ const w=e.target.closest('[data-why]');if(w){why=+w.dataset.why;w.parentNode.querySelectorAll('[data-why]').forEach(b=>b.setAttribute('aria-checked',b===w));return}
+ if(e.target.closest('[data-dispute]')){if(shOpen){closeSheet();setTimeout(()=>setK('disp'),250)}else toast('Демо: заказ перейдёт в «Спор»')}});
+
+/* ===== Д: осколок дорисовывается, оценка ===== */
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();setTimeout(()=>$('pz').querySelector('.new').classList.add('on'),200)}},{threshold:.6}).observe($('pz'));
+let stars=0;$('stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-label="${n} из 5">${ic('star')}</button>`).join('');
+$('stars').addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;stars=+b.dataset.star;$('stars').querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('on',i<stars);x.querySelector('svg').setAttribute('fill',i<stars?'currentColor':'none');if(i<stars&&!reduce)x.animate([{transform:'scale(.6)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,1.6,.4,1)',delay:i*40})})});
+$('tg2').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+
+/* ===== Е: отсчёт до Нового года ===== */
+const ny=()=>{const n=new Date(),t=new Date(n.getFullYear()+(n.getMonth()===0&&n.getDate()===1?0:1),0,1);let s=Math.max(0,Math.round((t-n)/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);$('ny').textContent=`${d} д ${h} ч ${mi} мин`};ny();setInterval(ny,30000);
+
+/* ===== переключатель и автопрогон ===== */
+$('swr').innerHTML=`<button class="play" id="play">${ic('play')}Прогнать</button>`+KEYS.map(k=>`<button data-k="${k}" aria-pressed="${k===K}">${S[k].t}</button>`).join('');
+let auto=0;const stopAuto=()=>{clearInterval(auto);auto=0;$('play').lastChild.textContent='Прогнать'};
+$('swr').addEventListener('click',e=>{if(e.target.closest('#play')){if(auto){stopAuto();return}const seq=['paid','squad','time','raid','conf','done'];let j=0;setK(seq[0]);$('play').lastChild.textContent='Стоп';auto=setInterval(()=>{j++;if(j>=seq.length){stopAuto();return}setK(seq[j])},2400);return}
+ const b=e.target.closest('[data-k]');if(b){stopAuto();setK(b.dataset.k)}});
+</script></body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пример 4 — Кино</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--font:'Geologica',system-ui,sans-serif}
+.home{display:flex;flex-direction:column;padding-bottom:96px}
+.stage{position:relative;height:min(64vh,520px);flex:none;margin:0 10px;border-radius:28px;overflow:hidden;background:var(--s1)}
+.slides{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.sl{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:center;overflow:hidden}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1400ms var(--ease-out)}
+.sl.in img{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.85))}
+.sl .t{position:absolute;left:22px;right:22px;bottom:22px;z-index:1}
+.sl b{display:block;font:600 46px/1 var(--font);letter-spacing:-.035em}
+.sl span{display:block;margin-top:8px;color:rgba(255,255,255,.78);font-size:16px;font-weight:300}
+.bars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:6px;z-index:2}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease-out)}
+.bars i.on::after{transform:none}
+.info{display:flex;align-items:center;gap:14px;padding:20px 22px 0}
+.info .p{flex:1}
+.info .p b{display:block;font:600 30px/1 var(--font);letter-spacing:-.03em}
+.info .p small{color:var(--tx2);font-size:14px}
+.open{height:52px;padding:0 24px;border-radius:26px;background:#fff;color:#000;font:600 16px/1 var(--font);transition:transform 160ms var(--ease-out)}
+.open:active{transform:scale(.96)}
+.desc{margin:14px 22px 0;color:var(--tx2);font-size:15px;font-weight:300;max-width:36ch}
+</style></head><body>
+<div class="app" id="app"><main class="home">
+  <div class="stage" data-src><div class="bars" id="bars"></div><div class="slides" id="slides"></div></div>
+  <div class="info"><div class="p"><b class="num" id="pr">2 699 ₽</b><small id="prs">за рейд</small></div><button class="open" id="open" data-map="armory">Открыть</button></div>
+  <p class="desc" id="desc">Отряд идёт с тобой в рейд, ты ждёшь в безопасной точке. Листай карты вбок.</p>
+  <p class="note">Пример 4 из 10. Цены, кроме «Арсенал: Буря», — примеры.</p>
+</main></div>
+<script src="common.js"></script>
+<script>{
+const {MAPS,fmt,tick}=PB;
+const S=document.getElementById('slides');
+S.innerHTML=MAPS.map((m,i)=>`<div class="sl${i?'':' in'}"><img src="${m.img}" alt=""><span class="t"><b>${m.real?'Арсенал: Буря':m.name}</b><span>${m.real?'Событие · вынос от 6 млн коэнов':m.sub}</span></span></div>`).join('');
+document.getElementById('bars').innerHTML=MAPS.map((m,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+let at=0;
+S.addEventListener('scroll',()=>{const i=Math.round(S.scrollLeft/S.clientWidth);if(i===at)return;at=i;const m=MAPS[i];
+  [...S.children].forEach((c,k)=>c.classList.toggle('in',k===i));[...document.querySelectorAll('.bars i')].forEach((b,k)=>b.classList.toggle('on',k<=i));
+  tick(document.getElementById('pr'),m.price,' ₽',420);document.getElementById('prs').textContent=m.real?'за рейд':'за рейд, от';document.getElementById('open').dataset.map=m.id},{passive:true});
+PB.init({mode:'sheet'});
+}</script>
+</body></html>
